@@ -122,3 +122,4 @@ footer{padding:32px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
 .mnav a[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
 .nav:has(.mnav) .back{display:none}
 @media(max-width:900px){.mnav{display:none}.nav:has(.mnav) .back{display:inline-flex}.ncv{display:none}}
+html[lang=ar] .split .w{padding-top:.25em;padding-bottom:.45em;margin-top:-.25em;margin-bottom:-.45em}

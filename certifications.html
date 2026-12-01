@@ -131,7 +131,7 @@ html[dir=rtl] .ca .ext{transform:scaleX(-1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
 
 <script>
-window.AR={name:'حازم حجازي',n_work:'أعمالي',n_what:'ماذا أعمل',n_story:'مسيرتي',n_cert:'الشهادات',n_contact:'تواصل',n_cv:'السيرة الذاتية',back:'الرئيسية',tag:'التعلّم لم يتوقف',h1:'الشهادات <em>والاعتمادات</em>',sub:'من أساسيات تجربة المستخدم إلى رموز التصميم والقيادة وسرد القصص. كل شهادة لها رابط اعتماد عام يمكن التحقق منها من بطاقتها.',k1:'شهادات',k2:'جهات مانحة',k3:'قابلة للتحقق عبر الإنترنت',k4:'الإنجليزية، مستوى متقدم',cap:'صور الشهادات من ملفي على LinkedIn. روابط الاعتماد تفتح صفحة التحقق الخاصة بالجهة المانحة.',ft:'حازم حجازي · عمّان، الأردن'};
+window.AR={name:'حازم حجازي',n_work:'أعمالي',n_what:'ماذا أعمل',n_story:'مسيرتي',n_cert:'الشهادات',n_contact:'تواصل',n_cv:'السيرة الذاتية',back:'الرئيسية',tag:'التعلّم لم يتوقف',h1:'الشهادات <em>والاعتمادات</em>',sub:'من أساسيات تجربة المستخدم إلى رموز التصميم والقيادة وسرد القصص. كل شهادة لها رابط اعتماد عام يمكن التحقق منها من بطاقتها.',k1:'شهادات',k2:'جهات مانحة',k3:'قابلة للتحقق عبر الإنترنت',k4:'الإنجليزية، مستوى C2 (إتقان)',cap:'صور الشهادات من ملفي على LinkedIn. روابط الاعتماد تفتح صفحة التحقق الخاصة بالجهة المانحة.',ft:'حازم حجازي · عمّان، الأردن'};
 </script>
 <script src="work/case.js"></script>
 <script>
@@ -144,11 +144,11 @@ const C=[
  {k:'pdl',cat:'lead',img:'cert-purpose-leadership',t:['Purpose Driven Leadership','القيادة الموجّهة بالهدف'],by:'Udemy Business',lg:['U','#5624d0'],d:['Sep 2024','سبتمبر 2024'],y:2024,id:'UC-ec7051ba-0512-42ea-81cd-38e6ce86803f',url:'https://www.udemy.com/certificate/UC-ec7051ba-0512-42ea-81cd-38e6ce86803f/',sk:[['Strategic leadership','القيادة الاستراتيجية']]},
  {k:'bc',cat:'design',img:'cert-ux-bootcamp',t:['UX Design Rockstar Bootcamp','معسكر UX Design Rockstar'],by:'Ahmad Alhuwwari',lg:['AA','#0f766e'],d:['Sep 2024 · six-month bootcamp','سبتمبر 2024 · معسكر لستة أشهر'],y:2024,note:['Certificate shown, no public link','الشهادة معروضة، بلا رابط عام'],sk:[['UX research','بحث تجربة المستخدم'],['UI/UX','UI/UX'],['+7 skills','+7 مهارات']],extra:['https://www.behance.net/gallery/165088127/UX-Case-Study',['Bootcamp case study','دراسة حالة المعسكر']]},
  {k:'ef',cat:'lang',img:'cert-efset',t:['EF SET English Certificate: C2 Proficient (71/100)','شهادة EF SET للإنجليزية: مستوى C2 متقدم (71/100)'],by:'EF SET',lg:['EF','#0a0a0a'],d:['Mar 2024','مارس 2024'],y:2024,id:'VttUPc',url:'https://www.efset.org/cert/VttUPc',sk:[['English','الإنجليزية']]},
- {k:'ux',cat:'design',img:'cert-uxcel',t:['UX Design Foundations','أساسيات تصميم تجربة المستخدم'],by:'Uxcel',lg:['Ux','#6a4cff'],d:['Dec 2022','ديسمبر 2022'],y:2022,id:'U8XXT242JB1E',url:'https://app.uxcel.com/certificates/U8XXT242JB1E',sk:[['UI/UX','UI/UX'],['Wireframing','المخططات'],['+2 skills','+2 مهارات']]}
+ {k:'ux',cat:'design',img:'cert-uxcel',t:['UX Design Foundations','أساسيات تصميم تجربة المستخدم'],by:'Uxcel',lg:['Ux','#6a4cff'],d:['Dec 2022','ديسمبر 2022'],y:2022,id:'U8XXT242JB1E',url:'https://app.uxcel.com/certificates/U8XXT242JB1E',sk:[['UI/UX','UI/UX'],['Wireframing','المخططات'],['+2 skills','ومهارتان أخريان']]}
 ];
 const HAS=['nng','ds','pm','pdl','bc','ef','ux']; // certificate image files present in img/certs
 const CAT={all:['All','الكل'],design:['UX & design','UX والتصميم'],lead:['Leadership','القيادة'],lang:['Language','اللغة']};
-const L={view:['View credential','عرض الاعتماد'],ver:['Verified link','رابط موثّق'],doc:['Certificate','شهادة'],copy:['Credential ID copied','تم نسخ رقم الاعتماد'],cid:['ID','الرقم'],cert:['Certificate of completion','شهادة إتمام']};
+const L={view:['View credential','عرض الاعتماد'],ver:['Verified link','رابط موثّق'],doc:['Certificate','شهادة'],copy:['Credential ID copied','تم نسخ رقم الاعتماد'],cid:['ID','رقم الاعتماد'],cert:['Certificate of completion','شهادة إتمام']};
 let cat='all';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){

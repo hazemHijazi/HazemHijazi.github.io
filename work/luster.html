@@ -1,79 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-brand="olive">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUSTER: one token layer, three brands · Hazem Hijazi</title>
-<meta name="description" content="A multi-brand design system built by a team of seven in Osama Eldreiny's course: three brands, seven theming switches.">
-<meta property="og:title" content="LUSTER: one token layer, three brands · Hazem Hijazi">
-<meta property="og:description" content="A multi-brand design system built by a team of seven in Osama Eldreiny's course: three brands, seven theming switches.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.shot .fbar{display:flex;gap:6px;padding:10px 12px;background:var(--bg2)}
+.shot .fbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+/* copy vs share */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs .box{display:grid;gap:14px}
+.vs svg{width:100%;height:auto}
+.vs .bad h3{color:var(--acc3)}
+.vs .good{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.vs .good h3{color:var(--acc)}
+/* token chain */
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+@media(max-width:900px){.tk{grid-template-columns:minmax(0,1fr)}}
+.tctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tg2{display:inline-flex;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.tg2 button{border:0;background:none;padding:6px 14px;border-radius:99px;font:600 13px var(--fb);color:var(--mute);cursor:pointer}
+.tg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);position:relative}
+.tier b{font-size:14px;font-weight:600}
+.tier b small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.tier code{font:13px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.tier i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,.1);transition:background .5s}
+.tier:not(:last-child)::after{content:"";position:absolute;inset-inline-start:60px;bottom:-11px;width:2px;height:12px;background:var(--acc)}
+.demo{border-radius:18px;padding:22px;transition:background .5s;display:grid;gap:8px}
+.mi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;font:500 15px var(--fb);transition:background .4s,color .4s}
+.mi i{width:20px;height:20px;border-radius:6px;opacity:.6;background:currentColor}
+.mi.h{outline:2px dashed rgba(127,127,127,.5);outline-offset:2px}
+/* switches + components */
+.swg{display:flex;flex-wrap:wrap;gap:10px}
+.swg span{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.swg span i{font-style:normal;font-family:ui-monospace,monospace;font-size:12px;color:var(--acc)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cg span{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;display:flex;align-items:center;gap:10px;transition:.3s}
+.cg span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none}
+.cg span:hover{border-color:var(--acc);transform:translateY(-2px)}
+/* mapping */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:8px 0;align-items:center}
+.map .p,.map .s{padding:10px 14px;border-radius:10px;font-size:14px}
+.map .p{background:var(--card);border:1px solid var(--line)}
+.map .s{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr;text-align:left}
+.map .a{height:2px;background:var(--acc);position:relative}
+.map .a::after{content:"";position:absolute;inset-inline-end:-1px;top:-4px;border:5px solid transparent;border-inline-start-color:var(--acc)}
+.mh{font-size:13px;color:var(--mute);padding:0 4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+html[dir=rtl] .links .i{transform:scaleX(-1)}
+</style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="me" href="../index.html">Hazem Hijazi</a>
-  <ul>
-    <li><a href="../index.html#work">Work</a></li>
-    <li><a href="../index.html#about">About</a></li>
-    <li><a href="../assets/Hazem_Hijazi_CV_2026.pdf" data-goatcounter-click="download-cv" target="_blank" rel="noopener">Resume</a></li>
-    <li><a href="../assets/Hazem_Hijazi_Portfolio_2026.pdf" data-goatcounter-click="download-portfolio" target="_blank" rel="noopener">Portfolio</a></li>
-  </ul>
-</div></header>
-
-<main class="wrap">
-<div class="read" style="max-width:900px"><a class="back" href="../index.html#work">← All work</a></div>
-
-<header class="chead read" style="max-width:900px">
-  <h1>LUSTER: one token layer, three brands</h1>
-  <div class="meta"><span><b>Role</b> Design system designer, one of seven</span><span><b>Course</b> Design Systems and Tokens with AI, by Osama Eldreiny</span><span><b>Tools</b> Figma variables, HTML and CSS</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+</svg>
+<div class="prog"></div>
+<header class="nav">
+  <a class="logo" href="../index.html"><span class="av"><img src="../img/hazem.webp" alt=""></span><span data-t="name">Hazem Hijazi</span></a>
+  <a class="back" href="../index.html#work"><svg class="i"><use href="#i-back"/></svg><span data-t="back">All work</span></a>
+  <div class="ctrls" role="group" aria-label="Theme and language">
+    <div class="sw" id="sw">
+      <button data-b="olive" aria-label="Olive theme" style="--a:#4f6b35;--b:#f6f4ed"><i></i></button>
+      <button data-b="blue" aria-label="Blue theme" style="--a:#2b3bff;--b:#f5f6fa"><i></i></button>
+      <button data-b="ember" aria-label="Red theme" style="--a:#ff5a36;--b:#0d0e12"><i></i></button>
+    </div>
+    <span class="sep"></span>
+    <button class="seg" id="dir" aria-label="Switch language"><span class="on">EN</span><span>ع</span></button>
+  </div>
 </header>
 
-<div class="wide" style="max-width:900px"><a href="https://luster-d2n.pages.dev/case-study" target="_blank" rel="noopener"><img src="../assets/img/luster.png" alt="The LUSTER case study site"></a><div class="cap">The team's case study site. Click to open it.</div></div>
+<main>
+<section class="chero">
+  <div class="wrap">
+    <div>
+      <p class="tag"><i></i><span data-t="tag">Case study · Design Systems and Tokens with AI, course final project</span></p>
+      <h1 class="split" data-t="h1">LUSTER: one token layer, <em>three brands</em></h1>
+      <p class="sub" data-t="sub">A multi-brand design system built by seven designers, mirrored one-to-one between Figma variables and production CSS. It's where I learned the token architecture I later used on my own.</p>
+      <div class="chips"><span><b data-t="c1">Design system designer, 1 of 7</b></span><span data-t="c2">Figma variables</span><span data-t="c3">HTML and CSS</span></div>
+    </div>
+    <a class="shot stage rv" href="https://luster-d2n.pages.dev/case-study" style="padding:0" aria-label="Open the LUSTER team case study"><div class="fbar"><i></i><i></i><i></i></div><img src="../img/luster.webp" alt="LUSTER case study website"></a>
+  </div>
+</section>
 
-<div class="short read">
-  <div class="label">The short version</div>
-  <p>LUSTER was the final project of Osama Eldreiny's Design Systems and Tokens with AI course, built by a team of seven. It's a multi-brand system with three brands, light and dark modes and seven theming switches, mirrored one-to-one between Figma variables and production CSS. Like everyone on the team, I planned and mind-mapped the tokens for a set of components, so the whole system used one naming structure. It's where I learned the architecture I later used to build a white-label system on my own.</p>
-</div>
+<section class="kpis">
+  <div class="kpi rv"><b>7</b><span data-t="k1">designers</span></div>
+  <div class="kpi rv"><b>3</b><span data-t="k2">brands</span></div>
+  <div class="kpi rv"><b>7</b><span data-t="k3">theming switches</span></div>
+  <div class="kpi rv"><b>19</b><span data-t="k4">components</span></div>
+</section>
 
-<article class="article read">
-  <h2>Why a team project is here</h2>
-  <p>It sits between my first design system and my third. The first taught me how to lead a team and keep a system running. LUSTER took me deeper into token architecture. On the third, I built that architecture alone and pushed it further.</p>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="i_k">The idea</span><h2 class="split" data-t="i_t">Don't copy the library. Swap the tokens.</h2></div>
+    <div class="vs">
+      <div class="box bad rv"><h3 data-t="v1">The usual way</h3><p data-t="v1d">Copy the library for a second brand and recolour it. Now there are two libraries, and they drift apart the moment anything changes.</p>
+        <svg viewBox="0 0 400 170" aria-hidden="true"><g fill="var(--bg2)" stroke="var(--line)"><rect x="20" y="40" width="120" height="90" rx="12"/><rect x="260" y="40" width="120" height="90" rx="12" transform="rotate(6 320 85)"/></g>
+          <g fill="var(--mute)" opacity=".5"><rect x="36" y="58" width="60" height="10" rx="5"/><rect x="36" y="78" width="88" height="8" rx="4"/><rect x="36" y="98" width="50" height="18" rx="9"/></g>
+          <g fill="var(--acc3)" opacity=".75" transform="rotate(6 320 85)"><rect x="276" y="58" width="60" height="10" rx="2"/><rect x="276" y="78" width="70" height="8" rx="4"/><rect x="276" y="98" width="58" height="18" rx="3"/></g>
+          <path d="M150 85h90" stroke="var(--acc3)" stroke-width="2" stroke-dasharray="6 6"/><text x="195" y="72" text-anchor="middle" font-size="13" fill="var(--acc3)" font-family="system-ui" id="vt1">drift</text></svg></div>
+      <div class="box good rv"><h3 data-t="v2">The LUSTER way</h3><p data-t="v2d">Every brand shares one set of components. Only the tokens change.</p>
+        <svg viewBox="0 0 400 170" aria-hidden="true"><rect x="140" y="40" width="120" height="90" rx="12" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/>
+          <g fill="var(--ink)" opacity=".7"><rect x="156" y="58" width="60" height="10" rx="5"/><rect x="156" y="78" width="88" height="8" rx="4"/></g><rect x="156" y="98" width="50" height="18" rx="9" fill="var(--acc)"/>
+          <g><circle cx="50" cy="45" r="16" fill="#3d6bff"/><circle cx="50" cy="85" r="16" fill="#e09a1f"/><circle cx="50" cy="125" r="16" fill="#8a7ef0"/></g>
+          <path d="M66 45C110 45 110 85 140 85M66 85h74M66 125C110 125 110 85 140 85" stroke="var(--acc)" stroke-width="1.6" fill="none"/>
+          <g fill="var(--mute)" font-size="12" font-family="system-ui"><text x="300" y="80">1 library</text><text x="300" y="98">3 brands</text></g></svg></div>
+    </div>
+  </div>
+</section>
 
-  <h2>The idea</h2>
-  <p>Most companies add a second brand by copying the component library and recolouring it. Now there are two libraries to maintain, and they drift apart the moment anything changes. LUSTER does it the other way: every brand shares one set of components, and only the tokens change.</p>
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="t_k">Three tiers of tokens</span><h2 class="split" data-t="t_t">Follow one token from value to component</h2><p data-t="t_p">Switch the brand and mode. The component never changes its token. Only the bottom tier does.</p></div>
+    <div class="tctl rv">
+      <div class="tg2" id="tb"><button type="button" data-v="0" aria-pressed="true">Diamond</button><button type="button" data-v="1" aria-pressed="false">Amber</button><button type="button" data-v="2" aria-pressed="false">Opal</button></div>
+      <div class="tg2" id="tm"><button type="button" data-v="0" aria-pressed="true" data-t="lt">Light</button><button type="button" data-v="1" aria-pressed="false" data-t="dk">Dark</button></div>
+    </div>
+    <div class="tk">
+      <div class="tiers rv">
+        <div class="tier"><b data-t="t3">Component<small data-t="t3s">What the part uses</small></b><code>menuItem/hover/bg</code><i class="sw1"></i></div>
+        <div class="tier"><b data-t="t2">Semantic<small data-t="t2s">What it means</small></b><code>color/surface/hover</code><i class="sw1"></i></div>
+        <div class="tier"><b data-t="t1">Options<small data-t="t1s">The raw value</small></b><code id="optName">diamond/blue/100</code><i class="sw1"></i></div>
+      </div>
+      <div class="demo rv" id="demo">
+        <div class="mi"><i></i><span data-t="mi1">Dashboard</span></div>
+        <div class="mi h" id="hov"><i></i><span data-t="mi2">Projects</span></div>
+        <div class="mi"><i></i><span data-t="mi3">Settings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h2>Three layers of tokens</h2>
-  <ol class="steps">
-    <li><b>Options:</b> raw values like colour palettes, spacing, sizes, radii and fonts. No decisions yet.</li>
-    <li><b>Semantic:</b> what a value means, like background, text, border or error. Each brand and mode remaps this layer.</li>
-    <li><b>Component:</b> what each component uses, such as <code>menuItem/hover/bg</code>. It always points to a semantic token, never a raw value.</li>
-  </ol>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="s_k">The system</span><h2 class="split" data-t="s_t">Seven switches, nineteen components</h2><p data-t="s_p">Each switch is its own Figma variable collection, so you can change one without touching the others.</p></div>
+    <div class="swg rv">
+      <span><i>01</i><span data-t="w1">Brand: Diamond, Amber, Opal</span></span><span><i>02</i><span data-t="w2">Light and dark</span></span><span><i>03</i><span data-t="w3">English LTR, Arabic RTL</span></span><span><i>04</i><span data-t="w4">Serif or sans</span></span><span><i>05</i><span data-t="w5">Density</span></span><span><i>06</i><span data-t="w6">Corner radius</span></span><span><i>07</i><span data-t="w7">Shadow</span></span>
+    </div>
+    <div class="cg rv" style="margin-top:24px">
+      <span>Button</span><span>Toggle</span><span>Radio button</span><span>Input field</span><span>Avatar</span><span>Logo</span><span>Palettes</span><span>Alert</span><span>List items</span><span>Menu item</span><span>Choose card</span><span>Image</span><span>Meeting card</span><span>Card</span><span>Navbar</span><span>Tabs</span><span>Footer</span><span>Header</span><span>Pagination</span>
+    </div>
+  </div>
+</section>
 
-  <h2>Seven switches</h2>
-  <div class="chips"><span>Brand: Diamond, Amber, Opal</span><span>Light and dark</span><span>English LTR and Arabic RTL</span><span>Serif or sans typography</span><span>Density</span><span>Corner radius</span><span>Shadow</span></div>
-  <p style="margin-top:16px">Each switch is its own Figma variable collection, so you can change one without touching the others.</p>
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="m_k">My part</span><h2 class="split" data-t="m_t">Mapping every property to a token, before anyone built</h2><p data-t="m_p">Each of us took a set of components and planned their tokens on one shared naming pattern. That's why seven people's work reads as one library.</p></div>
+    <div class="map rv">
+      <span class="mh" data-t="mp">Property</span><span></span><span class="mh" data-t="ms">Semantic token</span>
+      <span class="p" data-t="p1">Background</span><span class="a"></span><span class="s">color/surface/default</span>
+      <span class="p" data-t="p2">Background on hover</span><span class="a"></span><span class="s">color/surface/hover</span>
+      <span class="p" data-t="p3">Text</span><span class="a"></span><span class="s">color/text/primary</span>
+      <span class="p" data-t="p4">Border</span><span class="a"></span><span class="s">color/border/subtle</span>
+      <span class="p" data-t="p5">Padding</span><span class="a"></span><span class="s">space/300</span>
+      <span class="p" data-t="p6">Corner radius</span><span class="a"></span><span class="s">radius/md</span>
+    </div>
+    <p class="cap" data-t="mcap">Illustrative example of the mapping method. The real token tables live in the team's documentation.</p>
+  </div>
+</section>
 
-  <h2>19 components</h2>
-  <div class="chips"><span>Button</span><span>Toggle</span><span>Radio button</span><span>Input field</span><span>Avatar</span><span>Logo</span><span>Palettes</span><span>Alert</span><span>List items</span><span>Menu item</span><span>Choose card</span><span>Image</span><span>Meeting card</span><span>Card</span><span>Navbar</span><span>Tabs</span><span>Footer</span><span>Header</span><span>Pagination</span></div>
-  <p style="margin-top:16px">Every component has a live themed preview, a token table that matches its Figma variable path exactly, and code to copy.</p>
-
-  <h2>My part</h2>
-  <p>Before anyone built components, each of us took a set of them and planned their tokens: mapping every property (background, text, border, spacing, states) to the right semantic token, and agreeing one naming pattern across the whole system. That shared structure is what made it possible for seven people to build one library that reads as if one person made it.</p>
-
-  <h2>What I took into my next system</h2>
-  <ul>
-    <li><b>Components never touch raw values.</b> I used the same three tiers on my white-label system.</li>
-    <li><b>Each switch is independent.</b> LUSTER had seven; my white-label system has nine.</li>
-    <li><b>Design and code use the same names.</b> On my next system I agreed token names and the CSS structure directly with developers.</li>
-  </ul>
-  <p style="margin-top:20px"><a href="https://luster-d2n.pages.dev/case-study" target="_blank" rel="noopener">Read the team's full case study →</a><br><a href="https://luster-d2n.pages.dev/home.html" target="_blank" rel="noopener">Browse the documentation →</a><br><a href="https://luster-d2n.pages.dev/pages/design-output.html" target="_blank" rel="noopener">Try the live preview →</a></p>
-</article>
-
-<a class="next" href="aounak.html"><div><span class="label">Next case study</span><h3>AOUNAK: booking a truck to move furniture</h3></div><span class="go">Read it →</span></a>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="o_k">What I took into my next system</span><h2 class="split" data-t="o_t">Three lessons, used again</h2></div>
+    <div class="g g3">
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><h3 data-t="o1">Never touch raw values</h3><p data-t="o1d">Components only point to tokens. Same three tiers on my white-label system.</p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-toggle"/></svg></span><h3 data-t="o2">Independent switches</h3><p data-t="o2d">LUSTER had seven. My white-label system has nine.</p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><h3 data-t="o3">Same names in design and code</h3><p data-t="o3d">On my next system I agreed token names directly with developers.</p></div>
+    </div>
+    <div class="links rv">
+      <a class="btn" href="https://luster-d2n.pages.dev/case-study"><span data-t="lk1">Team case study</span><svg class="i"><use href="#i-ext"/></svg></a>
+      <a class="btn" href="https://luster-d2n.pages.dev/home.html"><span data-t="lk2">Documentation</span><svg class="i"><use href="#i-ext"/></svg></a>
+      <a class="btn" href="https://luster-d2n.pages.dev/pages/design-output.html"><span data-t="lk3">Live preview</span><svg class="i"><use href="#i-ext"/></svg></a>
+    </div>
+    <a class="nextc rv" href="aounak.html" style="margin-top:clamp(40px,5vw,64px)"><span><small data-t="nx">Next case study</small><h3 data-t="nxt">AOUNAK: book a truck to move furniture, in five steps</h3></span><span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a>
+  </div>
+</section>
 </main>
-
-<div class="wrap"><footer>Hazem Hijazi · Amman, Jordan · <a href="mailto:hazem.hijazi3@gmail.com">hazem.hijazi3@gmail.com</a></footer></div>
-<script data-goatcounter="https://hazemhijazi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<footer><span data-t="ft">Hazem Hijazi · Amman, Jordan</span><span>hazem.hijazi3@gmail.com</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
+<script>
+window.AR={
+name:'حازم حجازي',back:'كل الأعمال',tag:'دراسة حالة · مشروع التخرج في دورة أنظمة التصميم والرموز مع الذكاء الاصطناعي',
+h1:'LUSTER: طبقة رموز واحدة <em>لثلاث علامات</em>',
+sub:'نظام تصميم متعدد العلامات بناه سبعة مصممين، ومتطابق تمامًا بين متغيرات Figma وكود CSS الفعلي. هنا تعلّمت بنية الرموز التي استخدمتها لاحقًا وحدي.',
+c1:'مصمم نظام تصميم، واحد من 7',c2:'متغيرات Figma',c3:'HTML وCSS',
+k1:'مصممين',k2:'علامات',k3:'مفاتيح للسمات',k4:'مكوّنًا',
+i_k:'الفكرة',i_t:'لا تنسخ المكتبة. بدّل الرموز.',v1:'الطريقة المعتادة',v1d:'نسخ المكتبة لعلامة ثانية وإعادة تلوينها. فتصبح مكتبتين تبتعدان عن بعضهما مع أول تغيير.',v2:'طريقة LUSTER',v2d:'كل العلامات تتشارك مجموعة مكوّنات واحدة، والرموز وحدها تتغيّر.',
+t_k:'ثلاث طبقات من الرموز',t_t:'تتبّع رمزًا واحدًا من القيمة إلى المكوّن',t_p:'بدّل العلامة والوضع. المكوّن لا يغيّر رمزه أبدًا، وحدها الطبقة السفلى تتغيّر.',lt:'فاتح',dk:'داكن',
+t3:'المكوّن<small>ما يستخدمه الجزء</small>',t2:'الدلالي<small>ماذا يعني</small>',t1:'الخيارات<small>القيمة الخام</small>',mi1:'لوحة التحكم',mi2:'المشاريع',mi3:'الإعدادات',
+s_k:'النظام',s_t:'سبعة مفاتيح وتسعة عشر مكوّنًا',s_p:'كل مفتاح مجموعة متغيرات مستقلة في Figma، فيمكن تغيير واحد دون المساس بالبقية.',
+w1:'العلامة: Diamond وAmber وOpal',w2:'فاتح وداكن',w3:'إنجليزي LTR وعربي RTL',w4:'خط مذيّل أو بلا تذييل',w5:'الكثافة',w6:'استدارة الزوايا',w7:'الظل',
+m_k:'دوري',m_t:'ربط كل خاصية برمز، قبل أن يبدأ أحد البناء',m_p:'أخذ كل منا مجموعة مكوّنات وخطّط رموزها على نمط تسمية واحد مشترك. لهذا يبدو عمل سبعة أشخاص مكتبة واحدة.',mp:'الخاصية',ms:'الرمز الدلالي',p1:'الخلفية',p2:'الخلفية عند التمرير',p3:'النص',p4:'الحد',p5:'الحشو',p6:'استدارة الزوايا',mcap:'مثال توضيحي لطريقة الربط. جداول الرموز الحقيقية في توثيق الفريق.',
+o_k:'ما أخذته إلى نظامي التالي',o_t:'ثلاثة دروس استخدمتها مجددًا',o1:'لا قيم خام أبدًا',o1d:'المكوّنات تشير إلى رموز فقط. الطبقات الثلاث نفسها في نظامي القابل لأي علامة.',o2:'مفاتيح مستقلة',o2d:'في LUSTER سبعة، وفي نظامي تسعة.',o3:'الأسماء نفسها في التصميم والكود',o3d:'في نظامي التالي اتفقت على أسماء الرموز مباشرة مع المطوّرين.',
+lk1:'دراسة حالة الفريق',lk2:'التوثيق',lk3:'معاينة حيّة',nx:'دراسة الحالة التالية',nxt:'عونك: احجز شاحنة لنقل الأثاث في خمس خطوات',ft:'حازم حجازي · عمّان، الأردن'
+};
+</script>
+<script src="case.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const B=[{n:'diamond/blue',l:['#e6edff','#f7f9ff','#1b2550'],d:['#25315e','#141a33','#e6ebff']},{n:'amber/gold',l:['#fff0d6','#fffaf1','#4a2f05'],d:['#4d3410','#21170a','#ffefd6']},{n:'opal/violet',l:['#ece8ff','#faf9ff','#2c2160'],d:['#352c6b','#18142f','#ece8ff']}];
+let b=0,m=0;
+function draw(){const c=B[b][m?'d':'l'];$$('.sw1').forEach(i=>i.style.background=c[0]);$('#optName').textContent=`${B[b].n}/${m?'800':'100'}`;
+  const d=$('#demo');d.style.background=c[1];d.style.color=c[2];$$('.mi',d).forEach(x=>x.style.background='transparent');$('#hov').style.background=c[0];
+  $$('#tb button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===b));$$('#tm button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===m))}
+$$('#tb button').forEach(x=>x.addEventListener('click',()=>{b=+x.dataset.v;draw()}));
+$$('#tm button').forEach(x=>x.addEventListener('click',()=>{m=+x.dataset.v;draw()}));
+draw();
+const vt=$('#vt1');addEventListener('lang',()=>{vt.textContent=CASE.lang==='ar'?'انحراف':'drift'});
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-brand="olive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid government design system · Hazem Hijazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+/* hero before/after */
+.ba-tg{display:inline-flex;padding:3px;border-radius:99px;background:var(--bg2);margin-bottom:16px}
+.ba-tg button{border:0;background:none;padding:7px 16px;border-radius:99px;font:600 13.5px var(--fb);color:var(--mute);cursor:pointer}
+.ba-tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pr{border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;transition:all .7s var(--ease)}
+.pr small{font-size:12px;color:var(--mute)}
+.pr .b{justify-self:start;padding:8px 14px;font-size:13px;font-weight:600;color:#fff;transition:all .7s var(--ease)}
+.pr .in{height:34px;border:1.5px solid #bbb;display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:#888;transition:all .7s var(--ease)}
+.pr .pill{justify-self:start;font-size:11.5px;padding:3px 10px;transition:all .7s var(--ease)}
+/* fragmented */
+.pa .b{background:#2f6bd8;border-radius:0}.pa .in{border-radius:0}.pa .pill{background:#ffe2a8;color:#7a4b00;border-radius:2px}
+.pb .b{background:#7a3fc4;border-radius:20px;font-family:Georgia,serif}.pb .in{border-radius:18px;font-size:14px}.pb .pill{background:#d6f5e3;color:#11643a;border-radius:20px}
+.pc .b{background:#e0662d;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:11px}.pc .in{border-radius:4px;border-style:dashed}.pc .pill{background:#333;color:#fff;border-radius:4px}
+.pd .b{background:#1b9b8a;border-radius:12px 0 12px 0}.pd .in{border-radius:8px;border-width:2.5px}.pd .pill{background:#ffd5d5;color:#a11;border-radius:0}
+/* unified */
+.uni .pr{border-style:solid;background:var(--bg)}
+.uni .pr .b{background:#1b6f5c;border-radius:10px;font-family:var(--fb);text-transform:none;letter-spacing:0;font-size:13px}
+.uni .pr .in{border:1.5px solid #c9d3cf;border-radius:10px;font-size:12.5px}
+.uni .pr .pill{background:#dff1ea;color:#145a49;border-radius:99px}
+.stage .lbl{position:absolute;top:16px;inset-inline-end:18px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.uni .lbl{background:#1b6f5c;color:#fff}
+
+/* decision */
+.opts{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+@media(max-width:860px){.opts{grid-template-columns:minmax(0,1fr)}}
+.ol{display:grid;gap:10px}
+.ob{display:flex;gap:14px;align-items:center;text-align:start;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:inherit;transition:.3s}
+.ob .n{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--bg2);font-weight:700;font-family:var(--fd)}
+.ob b{display:block;font-weight:600}
+.ob small{color:var(--mute);font-size:13.5px}
+.ob[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.ob[aria-pressed=true] .n{background:var(--acc);color:var(--acc-ink)}
+.ob .pick{margin-inline-start:auto;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--acc);color:var(--acc-ink);white-space:nowrap}
+.meters{display:grid;gap:18px;align-content:center}
+.mt{display:grid;gap:6px}
+.mt .t{display:flex;justify-content:space-between;font-size:14.5px}
+.mt .t b{font-variant-numeric:tabular-nums}
+.mt .tr{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.mt .f{height:100%;border-radius:99px;background:var(--acc);transition:width .8s var(--ease)}
+.verdict{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.verdict b{color:var(--ink)}
+
+/* architecture stack */
+.stack{display:grid;gap:10px;max-width:900px;margin:0 auto}
+.ly{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;margin-inline:calc(var(--d)*6%);transition:transform .5s var(--ease)}
+.ly:hover{transform:scale(1.02)}
+.ly b{font-weight:600}
+.ly small{opacity:.8;font-size:13.5px;display:block}
+.ly .tg{margin-inline-start:auto;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.2);white-space:nowrap}
+.l5{--d:0;background:var(--acc);color:var(--acc-ink)}
+.l4{--d:1;background:color-mix(in srgb,var(--acc) 75%,var(--card));color:var(--acc-ink)}
+.l3{--d:2;background:color-mix(in srgb,var(--acc) 40%,var(--card))}
+.l2{--d:3;background:color-mix(in srgb,var(--acc) 20%,var(--card))}
+.l1{--d:4;background:var(--card);border:1px solid var(--line)}
+.l3 .tg,.l2 .tg,.l1 .tg{background:var(--bg2)}
+.prodrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}
+.prodrow span{font-size:13px;padding:6px 12px;border-radius:10px;background:var(--ink);color:var(--bg)}
+
+/* component wall */
+.wall-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.wtg{display:inline-flex;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.wtg button{border:0;background:none;padding:6px 14px;border-radius:99px;font:600 13px var(--fb);color:var(--mute);cursor:pointer}
+.wtg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wall{--p:#1b6f5c;--p2:#dff1ea;--pink:#145a49;--s:#fff;--s2:#f3f6f5;--tx:#16211e;--tm:#5d6d68;--bd:#d6dfdc;--ok:#1d8a4e;--okb:#e2f4ea;--wa:#a36100;--wab:#fff1d9;--er:#c0362c;--erb:#fde6e4;
+  background:var(--s2);color:var(--tx);border-radius:22px;padding:clamp(16px,2.4vw,28px);display:grid;gap:16px;transition:background .5s,color .5s;font-family:var(--fb)}
+.wall.dk{--p:#4cc3a5;--p2:#123a32;--pink:#bff0e2;--s:#16201e;--s2:#0d1513;--tx:#e8f1ee;--tm:#93a9a2;--bd:#2a3a36;--okb:#123524;--ok:#5fd394;--wab:#3a2a0d;--wa:#f1b85b;--erb:#3d1714;--er:#ff8a7e}
+.fd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.fd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc{background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;transition:background .5s,border-color .5s}
+.fc>small{font-size:12px;color:var(--tm)}
+.sws{display:flex;gap:4px}.sws i{flex:1;height:34px;border-radius:6px}
+.type{display:flex;align-items:baseline;gap:10px}.type b{font-size:34px;line-height:1}.type span{font-size:22px;font-weight:600}
+.ruler{display:flex;align-items:flex-end;gap:6px;height:36px}.ruler i{width:12px;background:var(--p);border-radius:3px;opacity:.8}
+.rads{display:flex;gap:8px}.rads i{width:30px;height:30px;border:2px solid var(--p);background:var(--p2)}
+.shs{display:flex;gap:10px}.shs i{width:34px;height:28px;border-radius:8px;background:var(--s)}
+.cmp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.cmp>.fc{grid-column:span 4}
+.cmp>.w6{grid-column:span 6}.cmp>.w8{grid-column:span 8}.cmp>.w12{grid-column:span 12}
+@media(max-width:860px){.cmp>.fc,.cmp>.w6,.cmp>.w8{grid-column:span 12}}
+.bts{display:flex;flex-wrap:wrap;gap:8px}
+.wb{border:0;border-radius:10px;padding:9px 16px;font:600 13.5px var(--fb);cursor:default}
+.wb.p{background:var(--p);color:var(--s)}.wb.s{background:var(--p2);color:var(--pink)}.wb.g{background:none;color:var(--p);box-shadow:inset 0 0 0 1.5px var(--p)}.wb.d{background:var(--bd);color:var(--tm)}
+.fld{display:grid;gap:5px;font-size:13px}.fld span.ip{height:40px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s);display:flex;align-items:center;padding:0 12px;color:var(--tm)}
+.fld.err span.ip{border-color:var(--er)}.fld.err em{color:var(--er);font-size:12px}
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--bd)}.tabs span{padding:8px 12px;font-size:13px;color:var(--tm)}.tabs span.on{color:var(--p);box-shadow:inset 0 -2.5px 0 var(--p);font-weight:600}
+.pls{display:flex;flex-wrap:wrap;gap:6px}.pls span{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
+.ok{background:var(--okb);color:var(--ok)}.wa{background:var(--wab);color:var(--wa)}.er{background:var(--erb);color:var(--er)}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th{text-align:start;color:var(--tm);font-weight:500;padding:8px;border-bottom:1.5px solid var(--bd)}.tb td{padding:9px 8px;border-bottom:1px solid var(--bd)}.tb td:last-child{text-align:end}
+.pg{display:flex;gap:6px}.pg span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;border:1px solid var(--bd)}.pg span.on{background:var(--p);color:var(--s);border-color:var(--p)}
+.tst{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--tx);color:var(--s);font-size:13px}.tst i{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+.trk{display:flex;align-items:center}.trk i{width:22px;height:22px;border-radius:50%;background:var(--p);display:grid;place-items:center;color:var(--s);font-size:11px;font-style:normal;flex:none}.trk i.o{background:var(--s);border:2px solid var(--bd);color:var(--tm)}.trk b{flex:1;height:2px;background:var(--p)}.trk b.o{background:var(--bd)}
+.up{border:1.5px dashed var(--p);border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--tm);background:var(--p2)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:80px}.chart i{flex:1;background:var(--p);border-radius:5px 5px 2px 2px;opacity:.85}.chart i:nth-child(even){opacity:.45}
+.glass{height:60px;border-radius:12px;background:linear-gradient(135deg,var(--p),#8fd1bf);position:relative;overflow:hidden}.glass::after{content:"";position:absolute;inset:12px 30px;border-radius:10px;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5)}
+
+/* leadership loop */
+.lead2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.lead2{grid-template-columns:minmax(0,1fr)}}
+.loop{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.loop>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:31%;text-align:center;display:grid;justify-items:center;gap:6px}
+.node .c{width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;color:var(--acc);transition:.4s}
+.node .c .i{width:24px;height:24px}
+.node b{font-size:13.5px;font-weight:600;line-height:1.3}
+.node.on .c{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);transform:scale(1.12);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 16%,transparent)}
+.loop .core{position:absolute;inset:34%;border-radius:50%;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:8px}
+.loop .core b{font:700 clamp(15px,1.5vw,19px)/1.2 var(--fd)}
+html[lang=ar] .loop .core b{font-family:var(--fb)}
+.team{display:flex;align-items:center;margin:4px 0 22px}
+.team span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid var(--bg);margin-inline-end:-10px;background:var(--bg2);color:var(--mute);font-size:14px}
+.team span.me{background:var(--acc);color:var(--acc-ink);width:54px;height:54px}
+.team small{margin-inline-start:22px;color:var(--mute);font-size:14px}
+.ldl{display:grid;gap:10px}
+.ldl div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:.3s}
+.ldl div.on{border-color:var(--acc)}
+.ldl b{display:block;font-weight:600}
+.ldl small{color:var(--mute);font-size:14px}
+.ldl .ico{width:38px;height:38px;flex:none}
+.gbk{margin-top:28px}
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aud div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:14.5px;display:grid;gap:8px;justify-items:center}
+.aud .i{width:26px;height:26px;color:var(--acc)}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chap span{font-size:13px;padding:5px 12px;border-radius:99px;background:var(--bg2)}
+
+/* pause timeline */
+.pause{position:relative}
+.pause>svg{width:100%;height:auto;display:block;overflow:visible}
+.pause .lbls{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:16px;margin-top:14px}
+@media(max-width:700px){.pause .lbls{grid-template-columns:1fr}}
+.pause .lbls div{font-size:14px;color:var(--mute)}
+.pause .lbls b{display:block;color:var(--ink);font-size:15.5px}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.doc{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.doc .i{color:var(--acc)}
+.big-q{font:600 clamp(22px,2.6vw,32px)/1.3 var(--fd);max-width:820px;margin:28px 0 0}
+html[lang=ar] .big-q{font-family:var(--fb)}
+
+/* gates */
+.gates{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px}
+.gt{flex:1 0 170px;position:relative;padding:18px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;gap:10px;align-content:start}
+.gt .ck{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center}
+.gt b{font-size:15px;font-weight:600;line-height:1.35}
+.gt small{color:var(--mute);font-size:13px}
+.ga{flex:0 0 28px;display:grid;place-items:center;color:var(--mute)}
+html[dir=rtl] .ga .i{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 7.5v9M8 6.5c5 1 7 3 7.6 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.7.6 2.8 2.3 3 5.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+<div class="prog"></div>
+<header class="nav">
+  <a class="logo" href="../index.html"><span class="av"><img src="../img/hazem.webp" alt=""></span><span data-t="name">Hazem Hijazi</span></a>
+  <a class="back" href="../index.html#work"><svg class="i"><use href="#i-back"/></svg><span data-t="back">All work</span></a>
+  <div class="ctrls" role="group" aria-label="Theme and language">
+    <div class="sw" id="sw">
+      <button data-b="olive" aria-label="Olive theme" style="--a:#4f6b35;--b:#f6f4ed"><i></i></button>
+      <button data-b="blue" aria-label="Blue theme" style="--a:#2b3bff;--b:#f5f6fa"><i></i></button>
+      <button data-b="ember" aria-label="Red theme" style="--a:#ff5a36;--b:#0d0e12"><i></i></button>
+    </div>
+    <span class="sep"></span>
+    <button class="seg" id="dir" aria-label="Switch language"><span class="on">EN</span><span>ع</span></button>
+  </div>
+</header>
+
+<main>
+<section class="chero">
+  <div class="wrap">
+    <div>
+      <p class="tag"><i></i><span data-t="tag">Case study · Synechron, Riyadh · 2024–2025</span></p>
+      <h1 class="split" data-t="h1">A hybrid design system for <em>Saudi government products</em></h1>
+      <p class="sub" data-t="sub">A gov-tech company's products all looked and worked differently. I led four designers to give them one design system, built on top of the Saudi national design system.</p>
+      <div class="chips">
+        <span><b data-t="c1">UI/UX Lead</b></span><span data-t="c2">Team of 4 designers</span><span data-t="c3">Government</span><span data-t="c4">Arabic RTL + English</span>
+      </div>
+    </div>
+    <div class="stage rv" id="ba">
+      <span class="lbl" id="baL">Before</span>
+      <div class="ba-tg" role="group" aria-label="Before and after">
+        <button type="button" data-v="0" aria-pressed="true" data-t="bef">Before</button>
+        <button type="button" data-v="1" aria-pressed="false" data-t="aft">After</button>
+      </div>
+      <div class="prods">
+        <div class="pr pa"><small data-t="pa">Product A</small><span class="b" data-t="sub1">Submit</span><span class="in" data-t="ph">National ID</span><span class="pill" data-t="st">Pending</span></div>
+        <div class="pr pb"><small data-t="pb">Product B</small><span class="b" data-t="sub1">Submit</span><span class="in" data-t="ph">National ID</span><span class="pill" data-t="st">Pending</span></div>
+        <div class="pr pc"><small data-t="pc">Product C</small><span class="b" data-t="sub1">Submit</span><span class="in" data-t="ph">National ID</span><span class="pill" data-t="st">Pending</span></div>
+        <div class="pr pd"><small data-t="pd">Product D</small><span class="b" data-t="sub1">Submit</span><span class="in" data-t="ph">National ID</span><span class="pill" data-t="st">Pending</span></div>
+      </div>
+      <p class="cap" data-t="bacap">The same button, field and status label, as each product built them. Redrawn: the real screens are confidential.</p>
+    </div>
+  </div>
+</section>
+
+<section class="kpis" style="--n:5">
+  <div class="kpi rv"><b>4</b><span data-t="k1">designers led</span></div>
+  <div class="kpi rv"><b>8</b><span data-t="k2">foundations</span></div>
+  <div class="kpi rv"><b>30<sup>+</sup></b><span data-t="k3">components</span></div>
+  <div class="kpi rv"><b>2</b><span data-t="k4">colour modes, RTL built in</span></div>
+  <div class="kpi rv"><b>7</b><span data-t="k5">months paused, then restarted</span></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="d_k">The decision</span><h2 class="split" data-t="d_t">Three ways to build it. We picked hybrid.</h2><p data-t="d_p">Tap an option to see how it scored on what the client needed.</p></div>
+    <div class="opts rv">
+      <div class="ol" id="ol">
+        <button class="ob" type="button" data-o="0" aria-pressed="false"><span class="n">1</span><span><b data-t="o1">Use the national system as it is</b><small data-t="o1s">Fast and aligned, but no identity</small></span></button>
+        <button class="ob" type="button" data-o="1" aria-pressed="false"><span class="n">2</span><span><b data-t="o2">Build everything from scratch</b><small data-t="o2s">Full control, slow, drifts from the standard</small></span></button>
+        <button class="ob" type="button" data-o="2" aria-pressed="true"><span class="n">3</span><span><b data-t="o3">Hybrid</b><small data-t="o3s">National base, client brand and missing patterns on top</small></span><span class="pick" data-t="pick">Our pick</span></button>
+      </div>
+      <div class="box meters" id="mts">
+        <div class="mt"><div class="t"><span data-t="m1">Speed to deliver</span><b></b></div><div class="tr"><div class="f"></div></div></div>
+        <div class="mt"><div class="t"><span data-t="m2">Client identity</span><b></b></div><div class="tr"><div class="f"></div></div></div>
+        <div class="mt"><div class="t"><span data-t="m3">Aligned with the national standard</span><b></b></div><div class="tr"><div class="f"></div></div></div>
+        <div class="mt"><div class="t"><span data-t="m4">Covers dense tables and dashboards</span><b></b></div><div class="tr"><div class="f"></div></div></div>
+        <p class="verdict" id="vd"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="a_k">The architecture</span><h2 class="split" data-t="a_t">Five layers, one fingerprint</h2><p data-t="a_p">We kept what worked from an earlier library, and filled the national system's gaps with Material Design patterns.</p></div>
+    <div class="stack">
+      <div class="prodrow rv"><span data-t="pr1">Transport authority · 4 products</span><span data-t="pr2">Client products</span><span data-t="pr3">Future products</span></div>
+      <div class="ly l5 rv"><span><b data-t="ly5">Products</b><small data-t="ly5s">Built from the library, not from one-off parts</small></span><span class="tg" data-t="ly5t">Output</span></div>
+      <div class="ly l4 rv"><span><b data-t="ly4">Hybrid library</b><small data-t="ly4s">8 foundations · 30+ components · light and dark · RTL</small></span><span class="tg" data-t="ly4t">What we built</span></div>
+      <div class="ly l3 rv"><span><b data-t="ly3">Client brand layer</b><small data-t="ly3s">Colour, type, logos, glass effects</small></span><span class="tg" data-t="ly3t">Identity</span></div>
+      <div class="ly l2 rv"><span><b data-t="ly2">Material Design patterns</b><small data-t="ly2s">Only where the national system had gaps</small></span><span class="tg" data-t="ly2t">Gaps</span></div>
+      <div class="ly l1 rv"><span><b data-t="ly1">Saudi national design system (DGA)</b><small data-t="ly1s">The base every government product should follow</small></span><span class="tg" data-t="ly1t">Base</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="w_k">What we built</span><h2 class="split" data-t="w_t">Foundations and components, live</h2><p data-t="w_p">A redrawn sample of the library. Switch the mode and the direction: every component follows.</p></div>
+    <div class="wall-bar rv">
+      <div class="wtg" id="wm"><button type="button" data-m="0" aria-pressed="true" data-t="wl">Light</button><button type="button" data-m="1" aria-pressed="false" data-t="wd">Dark</button></div>
+      <div class="wtg" id="wr"><button type="button" data-r="ltr" aria-pressed="true">English LTR</button><button type="button" data-r="rtl" aria-pressed="false">العربية RTL</button></div>
+    </div>
+    <div class="wall rv" id="wall">
+      <div class="fd">
+        <div class="fc"><small data-w="f_col">Colour</small><div class="sws"><i style="background:var(--p)"></i><i style="background:var(--p2)"></i><i style="background:var(--ok)"></i><i style="background:var(--wa)"></i><i style="background:var(--er)"></i></div></div>
+        <div class="fc"><small data-w="f_typ">Typography</small><div class="type"><b>Aa</b><span>أب</span><small style="color:var(--tm)">Readex Pro</small></div></div>
+        <div class="fc"><small data-w="f_sp">Spacing · 8px grid</small><div class="ruler"><i style="height:8px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:36px"></i></div></div>
+        <div class="fc"><small data-w="f_rd">Borders, shadows, glass</small><div class="rads"><i style="border-radius:4px"></i><i style="border-radius:10px"></i><i style="border-radius:99px"></i><span class="glass" style="flex:1;height:30px"></span></div></div>
+      </div>
+      <div class="cmp">
+        <div class="fc"><small data-w="c_bt">Buttons</small><div class="bts"><span class="wb p" data-w="b1">Submit</span><span class="wb s" data-w="b2">Save draft</span><span class="wb g" data-w="b3">Cancel</span><span class="wb d" data-w="b4">Disabled</span></div></div>
+        <div class="fc"><small data-w="c_in">Text inputs</small><label class="fld"><span data-w="l1">National ID</span><span class="ip">1 0 2 3 4 …</span></label><label class="fld err"><span data-w="l2">Mobile number</span><span class="ip">05</span><em data-w="e2">Enter a 10-digit number</em></label></div>
+        <div class="fc"><small data-w="c_tb">Tabs and status labels</small><div class="tabs"><span class="on" data-w="t1">All</span><span data-w="t2">Active</span><span data-w="t3">Expired</span></div><div class="pls"><span class="ok" data-w="s1">Approved</span><span class="wa" data-w="s2">Pending</span><span class="er" data-w="s3">Rejected</span></div></div>
+        <div class="fc w8"><small data-w="c_tbl">Data table</small>
+          <table class="tb"><thead><tr><th data-w="h1">Request</th><th data-w="h2">Vehicle</th><th data-w="h3">Date</th><th data-w="h4">Status</th></tr></thead>
+          <tbody><tr><td>#4821</td><td data-w="v1">Bus · 45 seats</td><td>12/03</td><td><span class="pls"><span class="ok" data-w="s1">Approved</span></span></td></tr>
+          <tr><td>#4822</td><td data-w="v2">Truck · 7 t</td><td>12/03</td><td><span class="pls"><span class="wa" data-w="s2">Pending</span></span></td></tr>
+          <tr><td>#4823</td><td data-w="v3">Taxi</td><td>11/03</td><td><span class="pls"><span class="er" data-w="s3">Rejected</span></span></td></tr></tbody></table>
+          <div class="pg" style="margin-top:10px"><span>1</span><span class="on">2</span><span>3</span><span>…</span></div>
+        </div>
+        <div class="fc"><small data-w="c_ch">Charts</small><div class="chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:84%"></i><i style="height:70%"></i><i style="height:95%"></i></div></div>
+        <div class="fc w6"><small data-w="c_pt">Progress tracker</small><div class="trk"><i>✓</i><b></b><i>✓</i><b></b><i>3</i><b class="o"></b><i class="o">4</i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tm)"><span data-w="p1">Details</span><span data-w="p2">Documents</span><span data-w="p3">Review</span><span data-w="p4">Done</span></div></div>
+        <div class="fc w6"><small data-w="c_up">File upload and notifications</small><div class="up" data-w="up">Drop your licence here or browse</div><div class="tst"><i></i><span data-w="ts">Request #4821 approved</span></div></div>
+      </div>
+    </div>
+    <p class="cap" data-t="wcap">Redrawn with sample content. The client's real palette and screens are confidential.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="l_k">How I led the team</span><h2 class="split" data-t="l_t">A design system is mostly habits</h2><p data-t="l_p">Components are the visible part. What kept this one alive was the way the team worked every day.</p></div>
+    <div class="lead2">
+      <div class="loop rv" id="loop">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line)" stroke-width=".8"/><circle id="arc" cx="50" cy="50" r="36" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="45 226" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .8s var(--ease)"/></svg>
+        <div class="core"><b data-t="core">One rhythm, every day</b></div>
+      </div>
+      <div>
+        <div class="team rv"><span class="me">HH</span><span>D1</span><span>D2</span><span>D3</span><span>D4</span><small data-t="team">Me and four designers</small></div>
+        <div class="ldl" id="ldl">
+          <div><span class="ico"><svg class="i"><use href="#i-sun"/></svg></span><span><b data-t="h1t">Stand-up at 10:00</b><small data-t="h1d">Every day, we reviewed changes and updates together.</small></span></div>
+          <div><span class="ico"><svg class="i"><use href="#i-pen"/></svg></span><span><b data-t="h2t">Build</b><small data-t="h2d">Each designer owned a set of components.</small></span></div>
+          <div><span class="ico"><svg class="i"><use href="#i-log"/></svg></span><span><b data-t="h3t">Work log</b><small data-t="h3d">What each person built, and why.</small></span></div>
+          <div><span class="ico"><svg class="i"><use href="#i-eye"/></svg></span><span><b data-t="h4t">Critique before merge</b><small data-t="h4d">Every designer presented their work and got feedback first.</small></span></div>
+          <div><span class="ico"><svg class="i"><use href="#i-merge"/></svg></span><span><b data-t="h5t">Merge by the rules</b><small data-t="h5d">What can change, how to name it, who approves.</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="gbk rv">
+      <div class="sec-h" style="margin-bottom:18px"><h3 data-t="g_t" style="font-size:clamp(22px,2.2vw,28px)">One guidebook, four audiences</h3></div>
+      <div class="aud">
+        <div><svg class="i"><use href="#i-pen"/></svg><span data-t="au1">New designers</span></div>
+        <div><svg class="i"><use href="#i-flow"/></svg><span data-t="au2">Business analysts</span></div>
+        <div><svg class="i"><use href="#i-code"/></svg><span data-t="au3">Developers</span></div>
+        <div><svg class="i"><use href="#i-brief"/></svg><span data-t="au4">Management</span></div>
+      </div>
+      <div class="chap"><span data-t="ch1">Tokens</span><span data-t="ch2">Components</span><span data-t="ch3">Version control</span><span data-t="ch4">Governance</span><span data-t="ch5">Onboarding</span><span data-t="ch6">How to contribute</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="p_k">The hardest part</span><h2 class="split" data-t="p_t">The project stopped for seven months</h2></div>
+    <div class="pause rv">
+      <svg viewBox="0 0 1000 260" aria-hidden="true">
+        <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--line)" stroke-width="4"/></pattern>
+        <linearGradient id="fillg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+        <rect x="330" y="10" width="300" height="230" fill="url(#hatch)" rx="12"/>
+        <path d="M20 230 C120 220 200 120 320 90 L330 230 Z" fill="url(#fillg)"/>
+        <path d="M640 230 C720 200 760 160 820 110 S940 30 985 20 L985 230 Z" fill="url(#fillg)"/>
+        <path id="mline" d="M20 230 C120 220 200 120 320 90 L340 225 L620 228 C700 205 760 160 820 110 S940 30 985 20" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="20" y1="240" x2="985" y2="240" stroke="var(--line)" stroke-width="2"/>
+        <g font-family="Readex Pro, system-ui, sans-serif" font-size="16" fill="var(--mute)"><text x="480" y="130" text-anchor="middle" font-weight="600" fill="var(--ink)" id="pzT">Paused · 7 months</text></g>
+        <circle cx="985" cy="20" r="9" fill="var(--acc)"/>
+      </svg>
+      <div class="lbls">
+        <div><b data-t="pl1">Momentum</b><span data-t="pl1d">Foundations and first components in place.</span></div>
+        <div><b data-t="pl2">Context lost</b><span data-t="pl2d">When it came back, most of the context was gone.</span></div>
+        <div><b data-t="pl3">Plan first, then pixels</b><span data-t="pl3d">I rebuilt the plan before touching a single component.</span></div>
+      </div>
+      <div class="docs">
+        <span class="doc"><svg class="i"><use href="#i-cal"/></svg><span data-t="dc1">Design system plan</span></span>
+        <span class="doc"><svg class="i"><use href="#i-users"/></svg><span data-t="dc2">Onboarding plan</span></span>
+        <span class="doc"><svg class="i"><use href="#i-log"/></svg><span data-t="dc3">Audit sheet</span></span>
+        <span class="doc"><svg class="i"><use href="#i-chart"/></svg><span data-t="dc4">Tracking sheet</span></span>
+        <span class="doc"><svg class="i"><use href="#i-brief"/></svg><span data-t="dc5">Directors' presentation</span></span>
+      </div>
+      <p class="big-q" data-t="pq">A new designer joined and was contributing within weeks, because onboarding was written down instead of living in my head.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="q_k">Quality gates</span><h2 class="split" data-t="q_t">Nothing reached developers without passing five checks</h2></div>
+    <div class="gates rv">
+      <div class="gt"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><b data-t="q1">Naming</b><small data-t="q1d">Consistent across every component</small></div><span class="ga"><svg class="i"><use href="#i-arr"/></svg></span>
+      <div class="gt"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><b data-t="q2">States and variants</b><small data-t="q2d">Complete, no gaps</small></div><span class="ga"><svg class="i"><use href="#i-arr"/></svg></span>
+      <div class="gt"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><b data-t="q3">Colour variables</b><small data-t="q3d">Final, light and dark</small></div><span class="ga"><svg class="i"><use href="#i-arr"/></svg></span>
+      <div class="gt"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><b data-t="q4">Ready to build</b><small data-t="q4d">A separate review per component</small></div><span class="ga"><svg class="i"><use href="#i-arr"/></svg></span>
+      <div class="gt"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><b data-t="q5">Real screens</b><small data-t="q5d">Applied to the transport products. It proved very efficient.</small></div>
+    </div>
+    <div class="note rv"><svg class="i"><use href="#i-alert"/></svg><span data-t="qn">The programme didn't budget for usability testing with users. It's the first thing I'd add next time.</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="x_k">Next time</span><h2 class="split" data-t="x_t">What I'd do differently</h2></div>
+    <div class="g g3">
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><h3 data-t="x1">Measure adoption from day one</h3><p data-t="x1d">How many screens use the library says more than how many components exist.</p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-brief"/></svg></span><h3 data-t="x2">Keep directors close</h3><p data-t="x2d">A short monthly update might have prevented the pause.</p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><h3 data-t="x3">Bring developers in earlier</h3><p data-t="x3d">So being ready to build isn't the last step.</p></div>
+    </div>
+    <a class="nextc rv" href="white-label-design-system.html" style="margin-top:clamp(40px,5vw,64px)"><span><small data-t="nx">Next case study</small><h3 data-t="nxt">One design system, any brand</h3></span><span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a>
+  </div>
+</section>
+</main>
+<footer><span data-t="ft">Hazem Hijazi · Amman, Jordan</span><span>hazem.hijazi3@gmail.com</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
+
+<script>
+window.AR={
+name:'حازم حجازي',back:'كل الأعمال',tag:'دراسة حالة · Synechron، الرياض · 2024–2025',
+h1:'نظام تصميم هجين <em>للمنتجات الحكومية السعودية</em>',
+sub:'كانت منتجات شركة تقنية حكومية تختلف في شكلها وطريقة عملها. قدت أربعة مصممين لنمنحها نظام تصميم واحدًا مبنيًا فوق نظام التصميم الوطني السعودي.',
+c1:'قائد UI/UX',c2:'فريق من 4 مصممين',c3:'قطاع حكومي',c4:'عربي RTL وإنجليزي',
+bef:'قبل',aft:'بعد',pa:'المنتج أ',pb:'المنتج ب',pc:'المنتج ج',pd:'المنتج د',sub1:'إرسال',ph:'رقم الهوية',st:'قيد المراجعة',
+bacap:'الزر والحقل وحالة الطلب نفسها، كما بناها كل منتج. أعيد رسمها لأن الشاشات الحقيقية سرية.',
+k1:'مصممين قدتهم',k2:'أسس',k3:'مكوّنًا',k4:'وضعا ألوان، مع RTL مدمج',k5:'أشهر توقف ثم استئناف',
+d_k:'القرار',d_t:'ثلاث طرق للبناء. اخترنا الهجين.',d_p:'اختر خيارًا لترى تقييمه وفق احتياجات العميل.',
+o1:'استخدام النظام الوطني كما هو',o1s:'سريع ومتوافق، لكن بلا هوية',o2:'البناء من الصفر',o2s:'تحكّم كامل، بطيء، ويبتعد عن المعيار',o3:'نظام هجين',o3s:'النظام الوطني أساسًا، وهوية العميل والأنماط الناقصة فوقه',pick:'اختيارنا',
+m1:'سرعة التسليم',m2:'هوية العميل',m3:'التوافق مع المعيار الوطني',m4:'تغطية الجداول ولوحات البيانات الكثيفة',
+a_k:'البنية',a_t:'خمس طبقات وبصمة واحدة',a_p:'احتفظنا بما نجح من مكتبة سابقة، وسددنا فجوات النظام الوطني بأنماط من Material Design.',
+pr1:'هيئة النقل · 4 منتجات',pr2:'منتجات العميل',pr3:'منتجات مستقبلية',
+ly5:'المنتجات',ly5s:'تُبنى من المكتبة، لا من قطع مؤقتة',ly5t:'المخرجات',ly4:'المكتبة الهجينة',ly4s:'8 أسس · أكثر من 30 مكوّنًا · فاتح وداكن · RTL',ly4t:'ما بنيناه',ly3:'طبقة هوية العميل',ly3s:'الألوان والخطوط والشعارات وتأثيرات الزجاج',ly3t:'الهوية',ly2:'أنماط Material Design',ly2s:'فقط حيث كانت في النظام الوطني فجوات',ly2t:'الفجوات',ly1:'نظام التصميم الوطني السعودي (DGA)',ly1s:'الأساس الذي يجب أن يتبعه كل منتج حكومي',ly1t:'الأساس',
+w_k:'ما بنيناه',w_t:'الأسس والمكوّنات، حيّة',w_p:'عيّنة أعيد رسمها من المكتبة. بدّل الوضع والاتجاه وستتبعك كل المكوّنات.',wl:'فاتح',wd:'داكن',wcap:'أعيد رسمها بمحتوى تجريبي. ألوان العميل وشاشاته الحقيقية سرية.',
+l_k:'كيف قدت الفريق',l_t:'نظام التصميم في معظمه عادات',l_p:'المكوّنات هي الجزء الظاهر. ما أبقى هذا النظام حيًا هو طريقة عمل الفريق كل يوم.',core:'إيقاع واحد كل يوم',team:'أنا وأربعة مصممين',
+h1t:'اجتماع يومي في العاشرة',h1d:'كل يوم راجعنا التغييرات والتحديثات معًا.',h2t:'البناء',h2d:'كل مصمم مسؤول عن مجموعة من المكوّنات.',h3t:'سجل العمل',h3d:'ما بناه كل شخص، ولماذا.',h4t:'نقد قبل الدمج',h4d:'كل مصمم عرض عمله وتلقى الملاحظات أولًا.',h5t:'الدمج وفق القواعد',h5d:'ما الذي يمكن تغييره، وكيف نسمّيه، ومن يوافق.',
+g_t:'دليل واحد لأربع فئات',au1:'المصممون الجدد',au2:'محللو الأعمال',au3:'المطوّرون',au4:'الإدارة',ch1:'الرموز',ch2:'المكوّنات',ch3:'إدارة الإصدارات',ch4:'الحوكمة',ch5:'الإعداد والانضمام',ch6:'طريقة المساهمة',
+p_k:'الجزء الأصعب',p_t:'توقف المشروع سبعة أشهر',pl1:'زخم',pl1d:'الأسس وأولى المكوّنات جاهزة.',pl2:'ضياع السياق',pl2d:'حين عاد المشروع، كان معظم السياق قد ضاع.',pl3:'الخطة أولًا ثم التصميم',pl3d:'أعدت بناء الخطة قبل أن ألمس أي مكوّن.',
+dc1:'خطة نظام التصميم',dc2:'خطة الانضمام',dc3:'ورقة التدقيق',dc4:'ورقة المتابعة',dc5:'عرض للمديرين',pq:'انضم مصمم جديد وبدأ يساهم خلال أسابيع، لأن خطوات الانضمام أصبحت مكتوبة بدل أن تبقى في رأسي.',
+q_k:'بوابات الجودة',q_t:'لم يصل شيء للمطوّرين قبل أن يجتاز خمسة فحوصات',q1:'التسمية',q1d:'موحّدة في كل المكوّنات',q2:'الحالات والأشكال',q2d:'كاملة دون نقص',q3:'متغيرات الألوان',q3d:'نهائية، فاتحة وداكنة',q4:'جاهز للبناء',q4d:'مراجعة منفصلة لكل مكوّن',q5:'شاشات حقيقية',q5d:'طُبّق على منتجات هيئة النقل، وأثبت كفاءة عالية.',
+qn:'لم تتضمن ميزانية البرنامج اختبارات قابلية الاستخدام مع المستخدمين. وهي أول ما سأضيفه في المرة القادمة.',
+x_k:'في المرة القادمة',x_t:'ما الذي سأفعله بشكل مختلف',x1:'قياس الاستخدام من اليوم الأول',x1d:'عدد الشاشات التي تستخدم المكتبة يقول أكثر من عدد المكوّنات.',x2:'إبقاء المديرين قريبين',x2d:'تحديث شهري قصير ربما كان سيمنع التوقف.',x3:'إشراك المطوّرين أبكر',x3d:'حتى لا تكون جاهزية البناء هي الخطوة الأخيرة.',
+nx:'دراسة الحالة التالية',nxt:'نظام تصميم واحد لأي علامة تجارية',ft:'حازم حجازي · عمّان، الأردن'
+};
+</script>
+<script src="case.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ar=()=>CASE.lang==='ar';
+/* before / after */
+const ba=$('#ba');let baV=0,auto=true;
+function setBA(v){baV=v;ba.classList.toggle('uni',!!v);$$('.ba-tg button',ba).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));$('#baL').textContent=v?(ar()?'نظام واحد':'One system'):(ar()?'متفرّق':'Fragmented')}
+$$('.ba-tg button',ba).forEach(b=>b.addEventListener('click',()=>{auto=false;setBA(+b.dataset.v)}));
+setBA(0);if(!CASE.RM)setInterval(()=>{if(auto)setBA(baV?0:1)},2600);
+addEventListener('lang',()=>setBA(baV));
+
+/* decision meters */
+const SC=[[90,15,100,35],[20,100,30,100],[70,85,90,90]];
+const VD={en:['Fast and aligned, but the client loses its identity, and dense dashboards have no patterns.','Full control, but slow, and it drifts away from the national standard.','<b>Our pick.</b> It needs clear rules about what can change, so we wrote them.'],
+ ar:['سريع ومتوافق، لكن العميل يفقد هويته، ولا أنماط للوحات البيانات الكثيفة.','تحكّم كامل، لكنه بطيء ويبتعد عن المعيار الوطني.','<b>اختيارنا.</b> يحتاج قواعد واضحة لما يمكن تغييره، فكتبناها.']};
+let opt=2;
+function setO(o){opt=o;$$('.ob').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));$$('#mts .mt').forEach((m,i)=>{$('.f',m).style.width=SC[o][i]+'%';$('b',m).textContent=SC[o][i]});$('#vd').innerHTML=VD[CASE.lang][o]}
+$$('.ob').forEach(b=>b.addEventListener('click',()=>setO(+b.dataset.o)));
+setO(2);addEventListener('lang',()=>setO(opt));
+
+/* component wall */
+const wall=$('#wall');
+const WT={en:{f_col:'Colour',f_typ:'Typography',f_sp:'Spacing · 8px grid',f_rd:'Borders, shadows, glass',c_bt:'Buttons',b1:'Submit',b2:'Save draft',b3:'Cancel',b4:'Disabled',c_in:'Text inputs',l1:'National ID',l2:'Mobile number',e2:'Enter a 10-digit number',c_tb:'Tabs and status labels',t1:'All',t2:'Active',t3:'Expired',s1:'Approved',s2:'Pending',s3:'Rejected',c_tbl:'Data table',h1:'Request',h2:'Vehicle',h3:'Date',h4:'Status',v1:'Bus · 45 seats',v2:'Truck · 7 t',v3:'Taxi',c_ch:'Charts',c_pt:'Progress tracker',p1:'Details',p2:'Documents',p3:'Review',p4:'Done',c_up:'File upload and notifications',up:'Drop your licence here or browse',ts:'Request #4821 approved'},
+ ar:{f_col:'الألوان',f_typ:'الخطوط',f_sp:'المسافات · شبكة 8 بكسل',f_rd:'الحدود والظلال والزجاج',c_bt:'الأزرار',b1:'إرسال',b2:'حفظ كمسودة',b3:'إلغاء',b4:'غير متاح',c_in:'حقول الإدخال',l1:'رقم الهوية',l2:'رقم الجوال',e2:'أدخل رقمًا من 10 خانات',c_tb:'التبويبات وحالات الطلب',t1:'الكل',t2:'سارية',t3:'منتهية',s1:'مقبول',s2:'قيد المراجعة',s3:'مرفوض',c_tbl:'جدول بيانات',h1:'الطلب',h2:'المركبة',h3:'التاريخ',h4:'الحالة',v1:'حافلة · 45 مقعدًا',v2:'شاحنة · 7 أطنان',v3:'سيارة أجرة',c_ch:'الرسوم البيانية',c_pt:'متتبّع التقدّم',p1:'البيانات',p2:'المستندات',p3:'المراجعة',p4:'تم',c_up:'رفع الملفات والإشعارات',up:'اسحب رخصتك هنا أو تصفّح',ts:'تم قبول الطلب #4821'}};
+let wdir=null;
+function wset(d){wdir=d;wall.dir=d;const D=WT[d==='rtl'?'ar':'en'];$$('[data-w]',wall).forEach(el=>{el.textContent=D[el.dataset.w]});$$('#wr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===d))}
+$$('#wr button').forEach(b=>b.addEventListener('click',()=>wset(b.dataset.r)));
+$$('#wm button').forEach(b=>b.addEventListener('click',()=>{wall.classList.toggle('dk',b.dataset.m==='1');$$('#wm button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+wset(ar()?'rtl':'ltr');addEventListener('lang',()=>wset(ar()?'rtl':'ltr'));
+
+/* leadership loop */
+const loop=$('#loop'),icons=['sun','pen','log','eye','merge'],keys=['h1t','h2t','h3t','h4t','h5t'];
+loop.insertAdjacentHTML('beforeend',icons.map((ic,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,x=50+36*Math.cos(a),y=50+36*Math.sin(a);return `<div class="node" style="left:${x}%;top:${y}%"><span class="c"><svg class="i"><use href="#i-${ic}"/></svg></span><b data-k="${keys[i]}"></b></div>`}).join(''));
+const nodes=$$('.node',loop),rows=$$('#ldl>div');
+function labels(){nodes.forEach(n=>{n.querySelector('b').textContent=document.querySelector(`[data-t="${n.querySelector('b').dataset.k}"]`).textContent})}
+labels();addEventListener('lang',labels);
+let li=0;const arc=$('#arc');
+function step(i){li=i;nodes.forEach((n,k)=>n.classList.toggle('on',k===i));rows.forEach((r,k)=>r.classList.toggle('on',k===i));arc.style.strokeDashoffset=-(i*45.2)}
+step(0);rows.forEach((r,i)=>r.addEventListener('pointerenter',()=>step(i)));
+if(!CASE.RM)setInterval(()=>step((li+1)%5),2200);
+
+/* pause label */
+const pz=$('#pzT');function pzl(){pz.textContent=ar()?'متوقف · 7 أشهر':'Paused · 7 months'}pzl();addEventListener('lang',pzl);
+}
+</script>
+</body>
+</html>

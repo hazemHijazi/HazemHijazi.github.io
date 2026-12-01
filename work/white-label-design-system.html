@@ -1,119 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-brand="olive">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One design system, any brand · Hazem Hijazi</title>
-<meta name="description" content="A white-label design system with nine theme switches, built solo with a Figma AI agent.">
-<meta property="og:title" content="One design system, any brand · Hazem Hijazi">
-<meta property="og:description" content="A white-label design system with nine theme switches, built solo with a Figma AI agent.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Fraunces:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+/* rule */
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.rule .col{border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.rule .yes{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}
+.rule .no{background:var(--bg2);border:1px solid var(--line)}
+.rule h4{font:600 14px var(--fb);display:flex;align-items:center;gap:8px}
+.rule .yes h4{color:var(--acc)}
+.rule .col>span{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--card);font-size:14px}
+.rule .no>span{color:var(--mute);background:transparent;border:1px dashed var(--line)}
+.rule .i{width:16px;height:16px}
+.rule .yes .i{color:var(--acc)}.rule .no .i{color:var(--acc3)}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:980px){.cfg{grid-template-columns:minmax(0,1fr)}}
+.panel{display:grid;gap:12px}
+.sx{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.sx>b{font-size:13.5px;font-weight:600}
+.sx .opt{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;background:var(--bg2)}
+.sx .opt button{flex:1 0 auto;border:0;background:none;border-radius:9px;padding:6px 10px;font:500 12.5px var(--fb);color:var(--mute);cursor:pointer;min-height:32px}
+.sx .opt button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cfg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--mute);padding-top:6px}
+.cfg-foot b{color:var(--acc);font-variant-numeric:tabular-nums}
+/* preview site, driven by --x tokens */
+.frame{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--bg2);transition:max-width .6s var(--ease);margin:0 auto;width:100%}
+.frame.mob{max-width:360px}
+.fbar{display:flex;gap:6px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.fbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.site{--x-bg:#fff;--x-s:#f4f5f8;--x-tx:#15172b;--x-tm:#5d6177;--x-bd:#dfe1ea;--x-p:#2b3bff;--x-on:#fff;--x-r:12px;--x-pad:18px;--x-sh:0 8px 24px rgba(20,20,50,.12);--x-f:"Readex Pro",system-ui,sans-serif;--x-h:30px;--x-hw:700;
+  background:var(--x-bg);color:var(--x-tx);font-family:var(--x-f);padding:calc(var(--x-pad)*1.2);display:grid;gap:var(--x-pad);transition:background .5s,color .5s}
+.site *{transition:all .5s var(--ease)}
+.s-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--x-tm)}
+.s-logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--x-tx)}
+.s-logo i{width:22px;height:22px;border-radius:calc(var(--x-r)*.5);background:var(--x-p)}
+.s-links{display:flex;gap:14px}
+.frame.mob .s-links{display:none}
+.s-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--x-pad);align-items:center}
+.frame.mob .s-hero{grid-template-columns:minmax(0,1fr)}
+.s-hero h5{margin:0;font-family:var(--x-f);font-size:var(--x-h);font-weight:var(--x-hw);line-height:1.15;color:var(--x-tx)}
+.s-hero p{margin:8px 0 0;font-size:14px;color:var(--x-tm)}
+.s-form{background:var(--x-s);border:1px solid var(--x-bd);border-radius:var(--x-r);padding:var(--x-pad);display:grid;gap:10px;box-shadow:var(--x-sh)}
+.s-form b{font-size:15px}
+.s-in{height:40px;border-radius:calc(var(--x-r)*.75);border:1.5px solid var(--x-bd);background:var(--x-bg);display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--x-tm)}
+.s-bt{height:40px;border-radius:calc(var(--x-r)*.75);background:var(--x-p);color:var(--x-on);display:grid;place-items:center;font-weight:600;font-size:14px}
+.s-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frame.mob .s-cards{grid-template-columns:minmax(0,1fr)}
+.s-cards div{background:var(--x-s);border:1px solid var(--x-bd);border-radius:var(--x-r);padding:12px;box-shadow:var(--x-sh);font-size:13px;display:grid;gap:6px}
+.s-cards i{width:26px;height:26px;border-radius:calc(var(--x-r)*.5);background:color-mix(in srgb,var(--x-p) 18%,transparent)}
+
+/* five layers */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+@media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}}
+.ln{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
+.ln .no{font:700 13px var(--fd);color:var(--acc)}
+.ln b{font-size:15.5px;font-weight:600;line-height:1.3}
+.ln code{font:12px ui-monospace,Menlo,monospace;background:var(--bg2);padding:6px 8px;border-radius:8px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.ln small{color:var(--mute);font-size:13px}
+.ln:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-10px;width:10px;height:2px;background:var(--acc)}
+.ln:last-child{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.ln:last-child .no,.ln:last-child small{color:var(--acc-ink);opacity:.85}
+.ln:last-child code{background:rgba(255,255,255,.18);color:var(--acc-ink)}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:120px minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.dec>b{font:700 18px var(--fd)}
+html[lang=ar] .dec>b{font-family:var(--fb)}
+.dec .x,.dec .v{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;font-size:14.5px}
+.dec .x{background:var(--bg2);color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--acc3) 60%,transparent)}
+.dec .v{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}
+.dec .x .i{color:var(--acc3)}.dec .v .i{color:var(--acc)}
+.dec .ar2{color:var(--mute);display:grid;place-items:center}
+html[dir=rtl] .dec .ar2 .i{transform:scaleX(-1)}
+@media(max-width:760px){.dec{grid-template-columns:minmax(0,1fr)}.dec .ar2{transform:rotate(90deg)}}
+
+/* AI split */
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.ai{grid-template-columns:minmax(0,1fr)}}
+.ai .box{display:grid;gap:12px;align-content:start}
+.ai .box.me{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.ai .box.me p,.ai .box.me li{color:var(--acc-ink)}
+.ai ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ai li{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+.ai .box.me .ico{background:rgba(255,255,255,.18);color:var(--acc-ink)}
+.ai-line{font:600 clamp(20px,2.4vw,28px)/1.35 var(--fd);margin:24px 0 0;max-width:780px}
+html[lang=ar] .ai-line{font-family:var(--fb)}
+
+/* tests */
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.mx i{aspect-ratio:4/3;border-radius:6px;display:grid;place-items:center;font:600 10px var(--fb);font-style:normal}
+.big{font:700 clamp(40px,5vw,64px)/1 var(--fd);letter-spacing:-.03em}
+.big small{font-size:.35em;color:var(--mute);letter-spacing:0;font-family:var(--fb);font-weight:500}
+</style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="me" href="../index.html">Hazem Hijazi</a>
-  <ul>
-    <li><a href="../index.html#work">Work</a></li>
-    <li><a href="../index.html#about">About</a></li>
-    <li><a href="../assets/Hazem_Hijazi_CV_2026.pdf" data-goatcounter-click="download-cv" target="_blank" rel="noopener">Resume</a></li>
-    <li><a href="../assets/Hazem_Hijazi_Portfolio_2026.pdf" data-goatcounter-click="download-portfolio" target="_blank" rel="noopener">Portfolio</a></li>
-  </ul>
-</div></header>
-
-<main class="wrap">
-<div class="read" style="max-width:900px"><a class="back" href="../index.html#work">← All work</a></div>
-
-<header class="chead read" style="max-width:900px">
-  <h1>One design system, any brand</h1>
-  <div class="meta"><span><b>Role</b> Solo designer and system owner</span><span><b>Worked with</b> the development team</span><span><b>For</b> a global consulting firm</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9 17h6"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></symbol>
+</svg>
+<div class="prog"></div>
+<header class="nav">
+  <a class="logo" href="../index.html"><span class="av"><img src="../img/hazem.webp" alt=""></span><span data-t="name">Hazem Hijazi</span></a>
+  <a class="back" href="../index.html#work"><svg class="i"><use href="#i-back"/></svg><span data-t="back">All work</span></a>
+  <div class="ctrls" role="group" aria-label="Theme and language">
+    <div class="sw" id="sw">
+      <button data-b="olive" aria-label="Olive theme" style="--a:#4f6b35;--b:#f6f4ed"><i></i></button>
+      <button data-b="blue" aria-label="Blue theme" style="--a:#2b3bff;--b:#f5f6fa"><i></i></button>
+      <button data-b="ember" aria-label="Red theme" style="--a:#ff5a36;--b:#0d0e12"><i></i></button>
+    </div>
+    <span class="sep"></span>
+    <button class="seg" id="dir" aria-label="Switch language"><span class="on">EN</span><span>ع</span></button>
+  </div>
 </header>
 
-<div class="short read">
-  <div class="label">The short version</div>
-  <p>The firm wanted to launch branded websites for different clients without designing and building each one from scratch. Before designing anything, I set one rule: a new website should only need new settings, never new components. Then I built a system with nine switches, from brand and colour mode to language direction and density. A Figma AI agent did the production work. The architecture and every decision were mine.</p>
-</div>
-
-<article class="article read">
-  <h2>The rule</h2>
-  <p>A new website is created by changing:</p>
-  <div class="chips g"><span>Content</span><span>Brand</span><span>Theme</span><span>Typography</span><span>Colour mode</span><span>Language</span></div>
-  <p style="margin-top:16px">…without changing:</p>
-  <div class="chips r"><span>Components</span><span>Templates</span><span>Layout logic</span><span>Responsiveness</span><span>Accessibility structure</span></div>
-  <p style="margin-top:18px">Everything else followed from that. If a decision would force someone to edit a component to launch a new brand, it was the wrong decision.</p>
-  <p>Two early scope calls kept it focused: <b>responsive web only</b> (no native apps), and a <b>React front end</b>, so the system's structure matches how developers would build it.</p>
-
-  <h2>Five layers, from a colour value to a finished site</h2>
-  <ol class="steps">
-    <li><b>Foundation tokens:</b> raw colours, sizes, radii, shadows and fonts.</li>
-    <li><b>Component tokens:</b> what each component uses, pointing to roles, never raw values.</li>
-    <li><b>React components,</b> built by developers from the same token names.</li>
-    <li><b>Templates and pages:</b> home, services, blog, contact, search, 404.</li>
-    <li><b>Branded sites:</b> a brand is a set of switches, not a copy of the library.</li>
-  </ol>
-
-  <h2>The decisions that mattered</h2>
-  <div class="tablewrap"><table>
-    <tr><th>Question</th><th>What I didn't do</th><th>What I did</th></tr>
-    <tr class="pick"><td>Arabic</td><td>Make a mirrored copy of every component</td><td>Made language a switch: it flips direction, fonts and alignment in one go</td></tr>
-    <tr class="pick"><td>Brands</td><td>Copy the library per brand and recolour it</td><td>Made brand a switch on one shared library</td></tr>
-    <tr class="pick"><td>Colours</td><td>Let components use raw colour values</td><td>Three tiers: raw, then meaning, then component</td></tr>
-    <tr class="pick"><td>Screen sizes</td><td>Separate desktop and mobile components</td><td>Breakpoint tokens on the same components</td></tr>
-  </table></div>
-
-  <h2>Nine switches</h2>
-  <p>Each one is a set of Figma variables with its own options. Pick one option per switch and you have a complete theme.</p>
-</article>
-
-<div class="wide">
-  <div class="grid3">
-    <div class="tile"><b>Brand</b>4 brands on one component set</div>
-    <div class="tile"><b>Colour mode</b>Light, dark, high contrast</div>
-    <div class="tile"><b>Language</b>English left-to-right, Arabic right-to-left</div>
-    <div class="tile"><b>Typography</b>5 type themes for English and Arabic</div>
-    <div class="tile"><b>Font family</b>Primary and secondary fonts per language</div>
-    <div class="tile"><b>Density</b>Compact, default, comfortable</div>
-    <div class="tile"><b>Corners</b>Sharp, rounded, pill</div>
-    <div class="tile"><b>Shadow</b>Flat, subtle, default, raised</div>
-    <div class="tile"><b>Screen size</b>Desktop, tablet, mobile</div>
+<main>
+<section class="chero">
+  <div class="wrap">
+    <div>
+      <p class="tag"><i></i><span data-t="tag">Case study · Global consulting firm</span></p>
+      <h1 class="split" data-t="h1">One design system, <em>any brand</em></h1>
+      <p class="sub" data-t="sub">The firm wanted branded websites for different clients without designing each one from scratch. Before designing anything, I set one rule.</p>
+      <div class="chips"><span><b data-t="c1">Solo designer and system owner</b></span><span data-t="c2">Figma + AI agent</span><span data-t="c3">React front end</span></div>
+    </div>
+    <div class="stage rv">
+      <div class="rule">
+        <div class="col yes"><h4><svg class="i"><use href="#i-check"/></svg><span data-t="r_y">A new site changes</span></h4>
+          <span data-t="r1">Content</span><span data-t="r2">Brand</span><span data-t="r3">Theme</span><span data-t="r4">Typography</span><span data-t="r5">Colour mode</span><span data-t="r6">Language</span></div>
+        <div class="col no"><h4><svg class="i"><use href="#i-x"/></svg><span data-t="r_n">It never changes</span></h4>
+          <span data-t="n1">Components</span><span data-t="n2">Templates</span><span data-t="n3">Layout logic</span><span data-t="n4">Responsiveness</span><span data-t="n5">Accessibility structure</span></div>
+      </div>
+      <p class="cap" data-t="rcap">If a decision forced someone to edit a component to launch a brand, it was the wrong decision.</p>
+    </div>
   </div>
-</div>
+</section>
 
-<article class="article read"><h2>Same component, four themes</h2><p>Here's what that looks like in practice: one form, with only the switches changed.</p></article>
-<div class="wide">
-  <div class="demo">
-    <div class="dt t1"><div class="lab">Brand A · light · rounded</div><div class="mini"><div class="h">Book a consultation</div><div class="p">Tell us about your project.</div><div class="in">Email address</div><div class="btn">Send request</div></div></div>
-    <div class="dt t2"><div class="lab">Brand B · dark · sharp</div><div class="mini"><div class="h">Book a consultation</div><div class="p">Tell us about your project.</div><div class="in">Email address</div><div class="btn">Send request</div></div></div>
-    <div class="dt t3"><div class="lab">High contrast · flat</div><div class="mini"><div class="h">Book a consultation</div><div class="p">Tell us about your project.</div><div class="in">Email address</div><div class="btn">Send request</div></div></div>
-    <div class="dt t4" dir="rtl"><div class="lab" dir="ltr">Brand C · Arabic · pill · compact</div><div class="mini ar"><div class="h">احجز استشارة</div><div class="p">أخبرنا عن مشروعك.</div><div class="in">البريد الإلكتروني</div><div class="btn">إرسال الطلب</div></div></div>
+<section class="kpis" style="--n:5">
+  <div class="kpi rv"><b>9</b><span data-t="k1">switches</span></div>
+  <div class="kpi rv"><b>4</b><span data-t="k2">brands on one library</span></div>
+  <div class="kpi rv"><b>25<sup>+</sup></b><span data-t="k3">components</span></div>
+  <div class="kpi rv"><b>12</b><span data-t="k4">content blocks</span></div>
+  <div class="kpi rv"><b>9</b><span data-t="k5">page templates</span></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="s_k">Try it</span><h2 class="split" data-t="s_t">Nine switches. Flip them.</h2><p data-t="s_p">Each switch is a set of Figma variables. Pick one option per switch and you have a complete theme. Same components every time.</p></div>
+    <div class="cfg">
+      <div class="frame rv" id="frame">
+        <div class="fbar"><i></i><i></i><i></i></div>
+        <div class="site" id="site">
+          <div class="s-nav"><span class="s-logo"><i></i><span id="sBrand">Northwind</span></span><span class="s-links"><span data-s="n1"></span><span data-s="n2"></span><span data-s="n3"></span></span></div>
+          <div class="s-hero">
+            <div><h5 data-s="h"></h5><p data-s="p"></p></div>
+            <div class="s-form"><b data-s="f"></b><span class="s-in" data-s="e"></span><span class="s-bt" data-s="b"></span></div>
+          </div>
+          <div class="s-cards"><div><i></i><b data-s="c1"></b></div><div><i></i><b data-s="c2"></b></div><div><i></i><b data-s="c3"></b></div></div>
+        </div>
+      </div>
+      <div class="box panel rv" id="panel"></div>
+    </div>
+    <p class="cap" data-t="s_cap">Redrawn with made-up brands, using the same token logic. The real brands are confidential.</p>
   </div>
-  <div class="cap">Redrawn with made-up brands, using the same token logic. The real brands are confidential.</div>
-</div>
+</section>
 
-<article class="article read">
-  <p>The library ended up with <b>25+ components</b>, <b>12 content blocks</b> (hero, call to action, card grid, FAQ, gallery, forms, cookie consent, search) and <b>9 page templates</b>, plus guides for designers and developers, a token guide, a CSS export workflow and a brand setup guide.</p>
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="l_k">The architecture</span><h2 class="split" data-t="l_t">From a colour value to a finished site</h2><p data-t="l_p">Five layers. Each one only talks to the layer below it, so a brand never reaches inside a component.</p></div>
+    <div class="chain">
+      <div class="ln rv"><span class="no">01</span><b data-t="l1">Foundation tokens</b><code>blue.600 = #2B3BFF</code><small data-t="l1d">Raw colours, sizes, radii, shadows, fonts</small></div>
+      <div class="ln rv"><span class="no">02</span><b data-t="l2">Component tokens</b><code>button.primary.bg → color.action</code><small data-t="l2d">Point to roles, never raw values</small></div>
+      <div class="ln rv"><span class="no">03</span><b data-t="l3">React components</b><code>&lt;Button variant="primary"/&gt;</code><small data-t="l3d">Built by developers from the same names</small></div>
+      <div class="ln rv"><span class="no">04</span><b data-t="l4">Templates and pages</b><code>home · services · blog · contact</code><small data-t="l4d">Plus search and 404</small></div>
+      <div class="ln rv"><span class="no">05</span><b data-t="l5">Branded sites</b><code>brand = Northwind</code><small data-t="l5d">A set of switches, not a copy</small></div>
+    </div>
+  </div>
+</section>
 
-  <h2>Working with an AI agent</h2>
-  <p>I built this alone, so I used a Figma AI agent for the production work. It was fast at the repetitive parts: creating variables and options, and building component variants. It couldn't decide how the system should be structured, what to name things, or which trade-off to make. Those were mine, and I reviewed everything it produced.</p>
-  <p>That's the honest split. AI speeds up production. It doesn't replace judgement.</p>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="d_k">The decisions that mattered</span><h2 class="split" data-t="d_t">What I didn't do, and what I did instead</h2></div>
+    <div class="rv">
+      <div class="dec"><b data-t="d1">Arabic</b><span class="x"><svg class="i"><use href="#i-x"/></svg><span data-t="d1x">A mirrored copy of every component</span></span><span class="ar2"><svg class="i"><use href="#i-arr"/></svg></span><span class="v"><svg class="i"><use href="#i-check"/></svg><span data-t="d1v">Language as a switch: direction, fonts and alignment in one go</span></span></div>
+      <div class="dec"><b data-t="d2">Brands</b><span class="x"><svg class="i"><use href="#i-x"/></svg><span data-t="d2x">Copy the library per brand and recolour it</span></span><span class="ar2"><svg class="i"><use href="#i-arr"/></svg></span><span class="v"><svg class="i"><use href="#i-check"/></svg><span data-t="d2v">Brand as a switch on one shared library</span></span></div>
+      <div class="dec"><b data-t="d3">Colours</b><span class="x"><svg class="i"><use href="#i-x"/></svg><span data-t="d3x">Components using raw colour values</span></span><span class="ar2"><svg class="i"><use href="#i-arr"/></svg></span><span class="v"><svg class="i"><use href="#i-check"/></svg><span data-t="d3v">Three tiers: raw, then meaning, then component</span></span></div>
+      <div class="dec"><b data-t="d4">Screens</b><span class="x"><svg class="i"><use href="#i-x"/></svg><span data-t="d4x">Separate desktop and mobile components</span></span><span class="ar2"><svg class="i"><use href="#i-arr"/></svg></span><span class="v"><svg class="i"><use href="#i-check"/></svg><span data-t="d4v">Breakpoint tokens on the same components</span></span></div>
+    </div>
+  </div>
+</section>
 
-  <h2>How I tested it</h2>
-  <ul>
-    <li>Every component has test frames in light, dark and high contrast, and in Arabic and English side by side.</li>
-    <li>I added five extra colour brands without touching a single component.</li>
-    <li>I rebuilt an existing client landing page from the system, to prove the rule worked on a real page and not just in documentation.</li>
-    <li>I agreed token names and the CSS file structure with the development team.</li>
-  </ul>
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="a_k">Working with an AI agent</span><h2 class="split" data-t="a_t">AI did the production. I made the decisions.</h2></div>
+    <div class="ai">
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-bot"/></svg></span><h3 data-t="a1">The Figma AI agent</h3>
+        <ul><li><svg class="i"><use href="#i-check"/></svg><span data-t="a1a">Created variables and options</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="a1b">Built component variants</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="a1c">Fast on repetitive work</span></li></ul></div>
+      <div class="box me rv"><span class="ico"><svg class="i"><use href="#i-brain"/></svg></span><h3 data-t="a2">Me</h3>
+        <ul><li><svg class="i"><use href="#i-check"/></svg><span data-t="a2a">How the system is structured</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="a2b">What everything is named</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="a2c">Every trade-off</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="a2d">Reviewing everything it produced</span></li></ul></div>
+    </div>
+    <p class="ai-line rv" data-t="aq">AI speeds up production. It doesn't replace judgement.</p>
+  </div>
+</section>
 
-  <h2>What happened</h2>
-  <p>I handed the system and its documentation to an implementation partner to build the web components. I moved on before the build, so I don't have adoption numbers to show you.</p>
-  <p>Next time, I'd agree on a measurable target with the developers at the start, like how long it takes to launch a new brand, so the impact can be shown later.</p>
-</article>
-
-<a class="next" href="luster.html"><div><span class="label">Next case study</span><h3>LUSTER: one token layer, three brands</h3></div><span class="go">Read it →</span></a>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><span class="k" data-t="t_k">How I tested it</span><h2 class="split" data-t="t_t">Four proofs that the rule worked</h2></div>
+    <div class="g g4">
+      <div class="box rv"><h3 data-t="t1">Every mode, every language</h3><p data-t="t1d">Test frames for each component, side by side.</p>
+        <div class="mx"><i style="background:#fff;color:#15172b;border:1px solid #ddd">EN</i><i style="background:#141724;color:#eef">EN</i><i style="background:#000;color:#ff0">EN</i><i style="background:#fff;color:#15172b;border:1px solid #ddd">ع</i><i style="background:#141724;color:#eef">ع</i><i style="background:#000;color:#ff0">ع</i></div></div>
+      <div class="box rv"><h3 data-t="t2">New brands, no new components</h3><p class="big" style="margin-top:10px">+5 <small data-t="t2s">brands</small></p><p class="big" style="color:var(--acc)">0 <small data-t="t2z">components touched</small></p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-page"/></svg></span><h3 data-t="t3">A real page, rebuilt</h3><p data-t="t3d">An existing client landing page, rebuilt from the system to prove the rule outside the documentation.</p></div>
+      <div class="box rv"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span><h3 data-t="t4">Same names in code</h3><p data-t="t4d">Token names and the CSS file structure agreed with the development team.</p></div>
+    </div>
+    <div class="note rv"><svg class="i"><use href="#i-alert"/></svg><span data-t="on">I handed the system and its documentation to an implementation partner and moved on before the build, so I don't have adoption numbers. Next time I'd agree a measurable target at the start, like how long it takes to launch a new brand.</span></div>
+    <a class="nextc rv" href="luster.html" style="margin-top:clamp(40px,5vw,64px)"><span><small data-t="nx">Next case study</small><h3 data-t="nxt">LUSTER: one token layer, three brands</h3></span><span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a>
+  </div>
+</section>
 </main>
+<footer><span data-t="ft">Hazem Hijazi · Amman, Jordan</span><span>hazem.hijazi3@gmail.com</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
 
-<div class="wrap"><footer>Hazem Hijazi · Amman, Jordan · <a href="mailto:hazem.hijazi3@gmail.com">hazem.hijazi3@gmail.com</a></footer></div>
-<script data-goatcounter="https://hazemhijazi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+window.AR={
+name:'حازم حجازي',back:'كل الأعمال',tag:'دراسة حالة · شركة استشارات عالمية',
+h1:'نظام تصميم واحد <em>لأي علامة تجارية</em>',
+sub:'أرادت الشركة مواقع بهويات مختلفة لعملاء مختلفين دون تصميم كل موقع من الصفر. قبل أن أصمم أي شيء، وضعت قاعدة واحدة.',
+c1:'مصمم منفرد ومالك النظام',c2:'Figma ووكيل ذكاء اصطناعي',c3:'واجهة React',
+r_y:'الموقع الجديد يغيّر',r1:'المحتوى',r2:'العلامة',r3:'السمة',r4:'الخطوط',r5:'وضع الألوان',r6:'اللغة',r_n:'ولا يغيّر أبدًا',n1:'المكوّنات',n2:'القوالب',n3:'منطق التخطيط',n4:'التجاوب',n5:'بنية الإتاحة',
+rcap:'إذا أجبر قرارٌ أحدًا على تعديل مكوّن لإطلاق علامة، فهو قرار خاطئ.',
+k1:'مفاتيح',k2:'علامات على مكتبة واحدة',k3:'مكوّنًا',k4:'كتلة محتوى',k5:'قوالب صفحات',
+s_k:'جرّبها',s_t:'تسعة مفاتيح. بدّلها.',s_p:'كل مفتاح مجموعة من متغيرات Figma. اختر خيارًا لكل مفتاح لتحصل على سمة كاملة، بالمكوّنات نفسها في كل مرة.',s_cap:'أعيد رسمها بعلامات وهمية وبمنطق الرموز نفسه. العلامات الحقيقية سرية.',
+l_k:'البنية',l_t:'من قيمة لون إلى موقع جاهز',l_p:'خمس طبقات، كل طبقة تتعامل فقط مع ما تحتها، فلا تصل العلامة إلى داخل المكوّن أبدًا.',
+l1:'رموز الأساس',l1d:'الألوان والمقاسات والزوايا والظلال والخطوط',l2:'رموز المكوّنات',l2d:'تشير إلى أدوار، لا إلى قيم خام',l3:'مكوّنات React',l3d:'يبنيها المطوّرون بالأسماء نفسها',l4:'القوالب والصفحات',l4d:'إضافة إلى البحث وصفحة 404',l5:'مواقع بهويات مختلفة',l5d:'مجموعة مفاتيح، لا نسخة',
+d_k:'القرارات المهمة',d_t:'ما لم أفعله، وما فعلته بدلًا منه',d1:'العربية',d1x:'نسخة معكوسة من كل مكوّن',d1v:'اللغة مفتاح: الاتجاه والخطوط والمحاذاة دفعة واحدة',d2:'العلامات',d2x:'نسخ المكتبة لكل علامة وإعادة تلوينها',d2v:'العلامة مفتاح على مكتبة واحدة مشتركة',d3:'الألوان',d3x:'مكوّنات تستخدم قيم ألوان خام',d3v:'ثلاث طبقات: خام، ثم معنى، ثم مكوّن',d4:'الشاشات',d4x:'مكوّنات منفصلة للحاسوب والجوال',d4v:'رموز نقاط التوقف على المكوّنات نفسها',
+a_k:'العمل مع وكيل ذكاء اصطناعي',a_t:'الذكاء الاصطناعي نفّذ، وأنا قرّرت.',a1:'وكيل Figma الذكي',a1a:'أنشأ المتغيرات والخيارات',a1b:'بنى أشكال المكوّنات',a1c:'سريع في الأعمال المتكررة',a2:'أنا',a2a:'كيف يُبنى النظام',a2b:'ما اسم كل شيء',a2c:'كل مفاضلة',a2d:'مراجعة كل ما أنتجه',aq:'الذكاء الاصطناعي يسرّع التنفيذ، لكنه لا يحل محل الحكم.',
+t_k:'كيف اختبرته',t_t:'أربعة براهين على نجاح القاعدة',t1:'كل وضع، كل لغة',t1d:'إطارات اختبار لكل مكوّن جنبًا إلى جنب.',t2:'علامات جديدة بلا مكوّنات جديدة',t2s:'علامات',t2z:'مكوّنات عُدّلت',t3:'صفحة حقيقية أعيد بناؤها',t3d:'صفحة هبوط حقيقية لعميل، أعيد بناؤها من النظام لإثبات القاعدة خارج التوثيق.',t4:'الأسماء نفسها في الكود',t4d:'اتفقنا مع فريق التطوير على أسماء الرموز وبنية ملفات CSS.',
+on:'سلّمت النظام وتوثيقه لشريك تنفيذ وانتقلت قبل البناء، فليس لدي أرقام استخدام. في المرة القادمة سأتفق على هدف قابل للقياس من البداية، مثل الوقت اللازم لإطلاق علامة جديدة.',
+nx:'دراسة الحالة التالية',nxt:'LUSTER: طبقة رموز واحدة لثلاث علامات',ft:'حازم حجازي · عمّان، الأردن'
+};
+</script>
+<script src="case.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const site=$('#site'),frame=$('#frame'),panel=$('#panel');
+const BRANDS={Northwind:'#2b3bff',Saffron:'#c2410c',Cedar:'#0f766e',Orchid:'#9d2b8a'};
+const SW=[
+ ['brand',['Brand','العلامة'],[['Northwind'],['Saffron'],['Cedar'],['Orchid']]],
+ ['mode',['Colour mode','وضع الألوان'],[['Light','فاتح'],['Dark','داكن'],['High contrast','تباين عالٍ']]],
+ ['lang',['Language','اللغة'],[['English'],['العربية']]],
+ ['type',['Typography','الخطوط'],[['Editorial','تحريري'],['Product','منتج'],['Display','عرض']]],
+ ['font',['Font family','عائلة الخط'],[['Primary','أساسي'],['Secondary','ثانوي']]],
+ ['dens',['Density','الكثافة'],[['Compact','مضغوط'],['Default','افتراضي'],['Comfortable','مريح']]],
+ ['rad',['Corners','الزوايا'],[['Sharp','حادة'],['Rounded','مستديرة'],['Pill','كبسولة']]],
+ ['sh',['Shadow','الظل'],[['Flat','مسطح'],['Subtle','خفيف'],['Raised','بارز']]],
+ ['scr',['Screen size','حجم الشاشة'],[['Desktop','حاسوب'],['Mobile','جوال']]]
+];
+const st={brand:0,mode:0,lang:0,type:1,font:0,dens:1,rad:1,sh:1,scr:0};
+const TX={en:{n1:'Services',n2:'Insights',n3:'Contact',h:'Advice that moves your business forward',p:'Strategy, technology and design, under one roof.',f:'Book a consultation',e:'Email address',b:'Send request',c1:'Strategy',c2:'Technology',c3:'Design'},
+ ar:{n1:'الخدمات',n2:'رؤى',n3:'تواصل',h:'استشارات تدفع أعمالك إلى الأمام',p:'الاستراتيجية والتقنية والتصميم تحت سقف واحد.',f:'احجز استشارة',e:'البريد الإلكتروني',b:'إرسال الطلب',c1:'الاستراتيجية',c2:'التقنية',c3:'التصميم'}};
+let changes=0;
+function draw(){
+  const ar=CASE.lang==='ar';
+  panel.innerHTML=SW.map(([k,lbl,opts])=>`<div class="sx"><b>${lbl[ar?1:0]}</b><div class="opt" role="group" aria-label="${lbl[0]}">${opts.map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${st[k]===i}">${o[ar&&o[1]?1:0]}</button>`).join('')}</div></div>`).join('')+
+   `<div class="cfg-foot"><span>${ar?'تغييرات على المكوّنات':'Component changes'}: <b>0</b></span><span>${ar?'مرات التبديل':'Switches flipped'}: <b>${changes}</b></span></div>`;
+}
+function apply(){
+  const name=Object.keys(BRANDS)[st.brand],p=BRANDS[name],s=site.style;
+  const M=[{bg:'#ffffff',s:'#f4f5f8',tx:'#15172b',tm:'#5d6177',bd:'#dfe1ea',p,on:'#fff'},
+           {bg:'#11131c',s:'#1a1d2a',tx:'#eef0f8',tm:'#a2a7bd',bd:'#2b2f40',p:`color-mix(in srgb,${p} 70%,#fff)`,on:'#0b0c12'},
+           {bg:'#000000',s:'#000000',tx:'#ffffff',tm:'#ffffff',bd:'#ffffff',p:'#ffe600',on:'#000'}][st.mode];
+  for(const k in M)s.setProperty('--x-'+k,M[k]);
+  const arF=['"Readex Pro",sans-serif','"Noto Naskh Arabic",serif'],enF=['"Readex Pro",system-ui,sans-serif','"Fraunces",Georgia,serif'];
+  s.setProperty('--x-f',(st.lang?arF:enF)[st.font]);
+  s.setProperty('--x-h',['34px','26px','40px'][st.type]);s.setProperty('--x-hw',['500','600','800'][st.type]);
+  s.setProperty('--x-pad',['12px','18px','26px'][st.dens]);
+  s.setProperty('--x-r',['2px','12px','24px'][st.rad]);
+  s.setProperty('--x-sh',['none','0 6px 18px rgba(20,20,50,.10)','0 18px 40px rgba(20,20,50,.22)'][st.sh]);
+  site.dir=st.lang?'rtl':'ltr';frame.classList.toggle('mob',st.scr===1);
+  $('#sBrand').textContent=name;
+  const D=TX[st.lang?'ar':'en'];$$('[data-s]',site).forEach(el=>el.textContent=D[el.dataset.s]);
+}
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=+b.dataset.i;changes++;draw();apply()});
+draw();apply();addEventListener('lang',()=>{draw()});
+}
+</script>
 </body>
 </html>

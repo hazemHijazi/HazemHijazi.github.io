@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-brand="olive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certifications · Hazem Hijazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="work/case.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--mute);font:500 14.5px var(--fb);padding:9px 18px;border-radius:99px;cursor:pointer;min-height:42px;transition:.3s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button span{opacity:.6;margin-inline-start:6px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s;transform-style:preserve-3d}
+.cc:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
+.cc.feat{grid-column:span 2}
+@media(max-width:640px){.cc.feat{grid-column:auto}}
+.cc.hide{display:none}
+/* certificate visual */
+.cv{position:relative;aspect-ratio:1.414/1;margin:12px;border-radius:14px;overflow:hidden;background:var(--bg2)}
+.cc.feat .cv{aspect-ratio:2.2/1}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .8s var(--ease)}
+.cc:hover .cv img{transform:scale(1.03)}
+.paper{position:absolute;inset:8%;background:#fffdf8;border-radius:6px;box-shadow:0 10px 30px -10px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6% 8%;gap:4%;color:#2a2620;border:1px solid #e7dfcf}
+.paper::before{content:"";position:absolute;inset:8px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:4px;pointer-events:none}
+.paper small{font-size:clamp(9px,.8vw,11px);letter-spacing:.14em;text-transform:uppercase;color:#7b7366}
+.paper b{font:700 clamp(15px,1.6vw,22px)/1.15 var(--fd);color:#1d1c1a}
+.paper i{font-style:normal;font-size:clamp(11px,1vw,13px);color:#5f584d}
+.seal{position:absolute;bottom:10%;inset-inline-end:10%;width:clamp(38px,4vw,54px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.seal .i{width:55%;height:55%}
+.cv.has .paper{display:none}
+.vb{position:absolute;top:12px;inset-inline-start:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#1d1c1a}
+.vb.ok{color:#1d6b3a}.vb.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.vb.doc::before{content:"";width:7px;height:7px;border-radius:50%;background:#c79a2b}
+/* body */
+.cb{padding:6px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cm{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.lg{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font:700 13px var(--fd);color:#fff;direction:ltr}
+.cb h3{font-size:clamp(19px,1.6vw,23px);line-height:1.25}
+html[lang=ar] .cb h3{font-family:var(--fb)}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.ca{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.ca .btn{min-height:40px;font-size:14px;padding:0 16px}
+html[dir=rtl] .ca .ext{transform:scaleX(-1)}
+.cid{font:12px ui-monospace,Menlo,monospace;color:var(--mute);background:var(--bg2);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;direction:ltr;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cid:hover{color:var(--ink)}
+/* timeline strip */
+.tl{display:flex;align-items:flex-end;gap:0;margin:8px 0 36px;border-bottom:2px solid var(--line);overflow-x:auto;padding-bottom:0}
+.yr{flex:1 0 120px;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:10px;position:relative}
+.yr .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.yr .dots i{width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.yr b{font:700 15px var(--fd)}
+.yr::after{content:"";position:absolute;bottom:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.cv.has .seal{display:none}
+.cv.has::before{content:"";position:absolute;inset:-20px;background:var(--u) center/cover;filter:blur(22px) saturate(1.2);opacity:.55;transform:scale(1.1)}
+.cv img{background:transparent!important;padding:4%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.25))}
+.fan{position:relative;height:clamp(260px,30vw,380px);perspective:1200px}
+.fan img{position:absolute;top:50%;left:50%;width:min(78%,400px);border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);transition:transform .9s var(--ease);transform:translate(-50%,-50%) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotate(var(--r)) translate(var(--x),var(--y))}
+.fan img:nth-child(1){--r:-10deg;--x:-16%;--y:6%}
+.fan img:nth-child(2){--r:7deg;--x:14%;--y:3%}
+.fan img:nth-child(3){--r:-1deg;--x:0%;--y:-4%}
+.fan:hover img:nth-child(1){--x:-30%;--r:-14deg}.fan:hover img:nth-child(2){--x:28%;--r:11deg}
+@media(max-width:820px){.chero .wrap{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div class="prog"></div>
+<header class="nav">
+  <a class="logo" href="index.html"><span class="av"><img src="img/hazem.webp" alt=""></span><span data-t="name">Hazem Hijazi</span></a>
+  <a class="back" href="index.html"><svg class="i"><use href="#i-back"/></svg><span data-t="back">Home</span></a>
+  <div class="ctrls" role="group" aria-label="Theme and language">
+    <div class="sw" id="sw">
+      <button data-b="olive" aria-label="Olive theme" style="--a:#4f6b35;--b:#f6f4ed"><i></i></button>
+      <button data-b="blue" aria-label="Blue theme" style="--a:#2b3bff;--b:#f5f6fa"><i></i></button>
+      <button data-b="ember" aria-label="Red theme" style="--a:#ff5a36;--b:#0d0e12"><i></i></button>
+    </div>
+    <span class="sep"></span>
+    <button class="seg" id="dir" aria-label="Switch language"><span class="on">EN</span><span>ع</span></button>
+  </div>
+</header>
+
+<main>
+<section class="chero" style="padding-bottom:24px">
+  <div class="wrap" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px">
+    <div>
+      <p class="tag"><i></i><span data-t="tag">Learning never stopped</span></p>
+      <h1 class="split" data-t="h1">Certifications and <em>credentials</em></h1>
+      <p class="sub" data-t="sub">From UX foundations to design tokens, leadership and storytelling. Every certificate with a public credential link can be verified from its card.</p>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"><img src="img/certs/cert-uxcel.webp" alt=""><img src="img/certs/cert-perf-mgmt.webp" alt=""><img src="img/certs/cert-ds-tokens.webp" alt=""></div>
+  </div>
+</section>
+<section class="kpis">
+  <div class="kpi rv"><b>7</b><span data-t="k1">certificates</span></div>
+  <div class="kpi rv"><b>6</b><span data-t="k2">issuers</span></div>
+  <div class="kpi rv"><b>5</b><span data-t="k3">verifiable online</span></div>
+  <div class="kpi rv"><b>C2</b><span data-t="k4">English, proficient</span></div>
+</section>
+
+<section class="band" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="tl rv" id="tl"></div>
+    <div class="filters" id="flt" role="group" aria-label="Filter certificates"></div>
+    <div class="cg" id="cg"></div>
+    <p class="cap" data-t="cap">Certificate images come from my LinkedIn profile. Credential links open the issuer's own verification page.</p>
+  </div>
+</section>
+</main>
+<footer><span data-t="ft">Hazem Hijazi · Amman, Jordan</span><a href="https://www.linkedin.com/in/hazemhijazi/details/certifications/" style="color:inherit">LinkedIn</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
+
+<script>
+window.AR={name:'حازم حجازي',back:'الرئيسية',tag:'التعلّم لم يتوقف',h1:'الشهادات <em>والاعتمادات</em>',sub:'من أساسيات تجربة المستخدم إلى رموز التصميم والقيادة وسرد القصص. كل شهادة لها رابط اعتماد عام يمكن التحقق منها من بطاقتها.',k1:'شهادات',k2:'جهات مانحة',k3:'قابلة للتحقق عبر الإنترنت',k4:'الإنجليزية، مستوى متقدم',cap:'صور الشهادات من ملفي على LinkedIn. روابط الاعتماد تفتح صفحة التحقق الخاصة بالجهة المانحة.',ft:'حازم حجازي · عمّان، الأردن'};
+</script>
+<script src="work/case.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const C=[
+ {k:'ds',feat:1,cat:'design',img:'cert-ds-tokens',t:['Design System & Tokens with AI','أنظمة التصميم والرموز مع الذكاء الاصطناعي'],by:'Osama Eldrieny',lg:['OE','#1d4ed8'],d:['Jul 2026','يوليو 2026'],y:2026,id:'c0bdeb8c-6ac0-4167-b433-c01d4d2d7b22',url:'https://credsverse.com/credentials/c0bdeb8c-6ac0-4167-b433-c01d4d2d7b22',sk:[['Design systems','أنظمة التصميم'],['Design tokens','رموز التصميم'],['AI-assisted design','تصميم بمساعدة الذكاء الاصطناعي']],extra:['https://luster-d2n.pages.dev/case-study',['Team project: LUSTER','مشروع الفريق: LUSTER']]},
+ {k:'nng',cat:'design',img:'cert-nng',t:['Storytelling to Present UX Work','سرد القصص لعرض أعمال UX'],by:'Nielsen Norman Group',lg:['NN/g','#c8102e'],d:['Jul 2026','يوليو 2026'],y:2026,note:['UX Conference attendance confirmation','تأكيد حضور مؤتمر UX'],sk:[['Storytelling','سرد القصص'],['Presenting UX','عرض أعمال UX']]},
+ {k:'pm',cat:'lead',img:'cert-perf-mgmt',t:['Performance Management Year-end Evaluation','إدارة الأداء وتقييم نهاية العام'],by:'Udemy Business',lg:['U','#5624d0'],d:['Jul 2025','يوليو 2025'],y:2025,id:'UC-c3cae37e-db09-4ef8-9c55-32c7b239cd54',url:'https://ude.my/UC-c3cae37e-db09-4ef8-9c55-32c7b239cd54',sk:[['Performance management','إدارة الأداء']]},
+ {k:'pdl',cat:'lead',img:'cert-purpose-leadership',t:['Purpose Driven Leadership','القيادة الموجّهة بالهدف'],by:'Udemy Business',lg:['U','#5624d0'],d:['Sep 2024','سبتمبر 2024'],y:2024,id:'UC-ec7051ba-0512-42ea-81cd-38e6ce86803f',url:'https://www.udemy.com/certificate/UC-ec7051ba-0512-42ea-81cd-38e6ce86803f/',sk:[['Strategic leadership','القيادة الاستراتيجية']]},
+ {k:'bc',cat:'design',img:'cert-ux-bootcamp',t:['UX Design Rockstar Bootcamp','معسكر UX Design Rockstar'],by:'Ahmad Alhuwwari',lg:['AA','#0f766e'],d:['Sep 2024 · six-month bootcamp','سبتمبر 2024 · معسكر لستة أشهر'],y:2024,note:['Certificate shown, no public link','الشهادة معروضة، بلا رابط عام'],sk:[['UX research','بحث تجربة المستخدم'],['UI/UX','UI/UX'],['+7 skills','+7 مهارات']],extra:['https://www.behance.net/gallery/165088127/UX-Case-Study',['Bootcamp case study','دراسة حالة المعسكر']]},
+ {k:'ef',cat:'lang',img:'cert-efset',t:['EF SET English Certificate: C2 Proficient (71/100)','شهادة EF SET للإنجليزية: مستوى C2 متقدم (71/100)'],by:'EF SET',lg:['EF','#0a0a0a'],d:['Mar 2024','مارس 2024'],y:2024,id:'VttUPc',url:'https://www.efset.org/cert/VttUPc',sk:[['English','الإنجليزية']]},
+ {k:'ux',cat:'design',img:'cert-uxcel',t:['UX Design Foundations','أساسيات تصميم تجربة المستخدم'],by:'Uxcel',lg:['Ux','#6a4cff'],d:['Dec 2022','ديسمبر 2022'],y:2022,id:'U8XXT242JB1E',url:'https://app.uxcel.com/certificates/U8XXT242JB1E',sk:[['UI/UX','UI/UX'],['Wireframing','المخططات'],['+2 skills','+2 مهارات']]}
+];
+const HAS=['nng','ds','pm','pdl','bc','ef','ux']; // certificate image files present in img/certs
+const CAT={all:['All','الكل'],design:['UX & design','UX والتصميم'],lead:['Leadership','القيادة'],lang:['Language','اللغة']};
+const L={view:['View credential','عرض الاعتماد'],ver:['Verified link','رابط موثّق'],doc:['Certificate','شهادة'],copy:['Credential ID copied','تم نسخ رقم الاعتماد'],cid:['ID','الرقم'],cert:['Certificate of completion','شهادة إتمام']};
+let cat='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+  const a=CASE.lang==='ar'?1:0;
+  $('#flt').innerHTML=Object.keys(CAT).map(k=>`<button type="button" data-c="${k}" aria-pressed="${cat===k}">${CAT[k][a]}<span>${k==='all'?C.length:C.filter(c=>c.cat===k).length}</span></button>`).join('');
+  const ys=[...new Set(C.map(c=>c.y))].sort();
+  $('#tl').innerHTML=ys.map(y=>`<div class="yr"><span class="dots">${C.filter(c=>c.y===y).map(()=>'<i></i>').join('')}</span><b>${y}</b></div>`).join('');
+  $('#cg').innerHTML=C.map(c=>`<article class="cc${c.feat?' feat':''}${cat!=='all'&&c.cat!==cat?' hide':''}" data-k="${c.k}">
+    <div class="cv${HAS.includes(c.k)?' has':''}" style="--u:url(img/certs/${c.img}.webp)"><span class="vb ${c.url?'ok':'doc'}">${c.url?L.ver[a]:L.doc[a]}</span>
+      ${HAS.includes(c.k)?`<img src="img/certs/${c.img}.webp" alt="${esc(c.t[0])} certificate" loading="lazy" onerror="this.remove()" onload="this.parentElement.classList.add('has')">`:''}
+      <div class="paper"><small>${L.cert[a]}</small><b>${esc(c.t[a])}</b><i>${esc(c.by)} · ${esc(c.d[a].split(' · ')[0])}</i></div><span class="seal" aria-hidden="true"><svg class="i"><use href="#i-award"/></svg></span></div>
+    <div class="cb">
+      <div class="cm"><span class="lg" style="background:${c.lg[1]}">${esc(c.lg[0])}</span><span>${esc(c.by)} · ${esc(c.d[a])}</span></div>
+      <h3>${esc(c.t[a])}</h3>
+      <div class="tg">${c.sk.map(s=>`<span>${esc(s[a])}</span>`).join('')}</div>
+      ${c.note?`<p style="margin:0;font-size:14px;color:var(--mute)">${esc(c.note[a])}</p>`:''}
+      <div class="ca">
+        ${c.url?`<a class="btn pri" href="${c.url}" target="_blank" rel="noopener"><span>${L.view[a]}</span><svg class="i ext"><use href="#i-ext"/></svg></a>`:''}
+        ${c.extra?`<a class="btn" href="${c.extra[0]}" target="_blank" rel="noopener"><span>${esc(c.extra[1][a])}</span><svg class="i ext"><use href="#i-ext"/></svg></a>`:''}
+        ${c.id?`<button class="cid" type="button" data-id="${esc(c.id)}" title="${esc(c.id)}">${L.cid[a]}: ${esc(c.id)}</button>`:''}
+      </div>
+    </div></article>`).join('');
+  tilt();
+}
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;draw()});
+$('#cg').addEventListener('click',e=>{const b=e.target.closest('.cid');if(!b)return;const a=CASE.lang==='ar'?1:0;try{navigator.clipboard.writeText(b.dataset.id).then(()=>CASE.say(L.copy[a]),()=>CASE.say(b.dataset.id))}catch(_){CASE.say(b.dataset.id)}});
+function tilt(){if(CASE.RM||!matchMedia('(pointer:fine)').matches)return;$$('.cc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1100px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})})}
+draw();addEventListener('lang',draw);
+const fan=$('#fan');if(fan&&!CASE.RM&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fan.style.setProperty('--ry',x*14+'deg');fan.style.setProperty('--rx',-y*10+'deg');$$('img',fan).forEach(i=>{i.style.setProperty('--ry',x*14+'deg');i.style.setProperty('--rx',-y*10+'deg')})})}
+}
+</script>
+</body>
+</html>

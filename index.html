@@ -315,6 +315,23 @@ html.hc,html.hc a,html.hc button{cursor:none}
   .marq-t,.pf .ring{animation:none}
   .card,.mc,.pn{transition:none}
 }
+
+/* icebreaker bubble */
+.ice{position:absolute;z-index:6;left:50%;top:50%;width:min(360px,88%);transform:translate(-50%,-44%) scale(.94);opacity:0;visibility:hidden;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bg);border-radius:22px;padding:20px 20px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transition:transform .55s var(--ease),opacity .35s,visibility 0s .55s;text-align:start}
+.ice.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:transform .55s var(--ease),opacity .35s}
+.ice b{display:block;font:700 18px/1.25 var(--fd);margin-inline-end:30px;margin-bottom:8px}
+html[lang=ar] .ice b{font-family:var(--fb)}
+.ice p{margin:0;font-size:14.5px;line-height:1.6;color:color-mix(in srgb,var(--bg) 82%,transparent)}
+.ice .ia{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ice .ia button,.ice .ia a{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:99px;font:600 14px var(--fb);cursor:pointer;text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:var(--bg);white-space:nowrap}
+.ice .ia .go1{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.ice .ia svg{width:15px;height:15px;flex:none}
+.ice .x{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:color-mix(in srgb,var(--bg) 70%,transparent);cursor:pointer;display:grid;place-items:center}
+.ice .x:hover{color:var(--bg);background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.ice .x svg{width:16px;height:16px}
+#stage.wake{animation:wake 1.2s var(--ease)}
+@keyframes wake{0%,100%{transform:none}30%{transform:scale(1.03)}60%{transform:scale(.99)}}
+@media(prefers-reduced-motion:reduce){.ice{transition:none}#stage.wake{animation:none}}
 </style>
 </head>
 <body>
@@ -368,6 +385,7 @@ html.hc,html.hc a,html.hc button{cursor:none}
   <div class="game" aria-labelledby="gt">
     <div id="stage" data-cur="Flip">
       <div class="gb" id="gb" role="grid" aria-label="Puzzle board"></div>
+      <div class="ice" id="ice" role="status" aria-live="polite"></div>
     </div>
     <div class="hud">
       <div class="hud-top"><b id="gt" data-t="g_t">Mini game: unify the system</b><span class="lvl" id="lvl">Level 1</span></div>
@@ -864,6 +882,33 @@ if(fine&&!RM){
 }
 
 }
+</script>
+<script>
+(()=>{const ice=document.getElementById('ice'),st=document.getElementById('stage');if(!ice||!st)return;
+const K='hh-ice',S={get(){try{return localStorage.getItem(K)}catch(e){return null}},set(){try{localStorage.setItem(K,'1')}catch(e){}}};
+const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const T={en:{h:'Hey 👋 Quick warm-up?',p:'Every tile you press changes its neighbors. That\'s what designing a system feels like. Light up all 16, or skip straight to my work.',a:'Let\'s play',b:'Show me the work',wh:'Nice. You think in systems.',wp:'So do I. Want to see how I build them for real products?',wb:'See the work',x:'Close'},
+ar:{h:'أهلاً 👋 تمرين سريع؟',p:'كل مربع تضغطه يغيّر المربعات المجاورة له. هكذا يبدو تصميم نظام متكامل. أضئ المربعات الـ16 كلها، أو انتقل مباشرة إلى أعمالي.',a:'لنلعب',b:'اعرض أعمالك',wh:'رائع. تفكّر بعقلية الأنظمة.',wp:'وأنا كذلك. هل تريد أن ترى كيف أبنيها لمنتجات حقيقية؟',wb:'شاهد الأعمال',x:'إغلاق'}};
+let mode=null,winShown=false;
+const t=()=>T[document.documentElement.lang==='ar'?'ar':'en'];
+function render(){const L=t();
+ ice.innerHTML=mode==='win'
+  ?`<button class="x" type="button" aria-label="${L.x}">${X}</button><b>${L.wh}</b><p>${L.wp}</p><div class="ia"><a class="go1" href="#work">${ARW}<span>${L.wb}</span></a></div>`
+  :`<button class="x" type="button" aria-label="${L.x}">${X}</button><b>${L.h}</b><p>${L.p}</p><div class="ia"><button class="go1" type="button" data-a="play">${PLAY}<span>${L.a}</span></button><a href="#work" data-a="work">${ARW}<span>${L.b}</span></a></div>`}
+function show(m){mode=m;render();ice.classList.add('on')}
+function hide(){ice.classList.remove('on');S.set()}
+ice.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.classList.contains('x')){hide();return}
+ if(b.dataset.a==='play'){hide();st.classList.remove('wake');void st.offsetWidth;st.classList.add('wake');const f=document.querySelector('#gb button');f&&f.focus({preventScroll:true});return}
+ hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ice.classList.contains('on'))hide()});
+new MutationObserver(()=>{if(ice.classList.contains('on'))render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const gm=document.getElementById('gmsg');
+gm&&new MutationObserver(()=>{if(gm.classList.contains('win')&&!winShown){winShown=true;setTimeout(()=>show('win'),900)}}).observe(gm,{attributes:true,attributeFilter:['class']});
+if(!S.get())setTimeout(()=>{if(scrollY<240&&!mode)show('intro')},1100);
+})();
 </script>
 <script src="menu.js"></script>
 </body>

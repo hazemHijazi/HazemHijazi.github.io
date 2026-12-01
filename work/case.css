@@ -115,3 +115,10 @@ footer{padding:32px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*36ms)}
 .split.in .w>span{transform:none}
 @media (prefers-reduced-motion: reduce){:root{transition:none}.rv,.split .w>span{opacity:1;transform:none;transition:none}*{animation-duration:0s!important}}
+
+.mnav{display:flex;gap:22px;margin-inline-start:auto}
+.mnav a{text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap;transition:color .2s}
+.mnav a:hover,.mnav a[aria-current]{color:var(--ink)}
+.mnav a[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.nav:has(.mnav) .back{display:none}
+@media(max-width:900px){.mnav{display:none}.nav:has(.mnav) .back{display:inline-flex}.ncv{display:none}}

@@ -69,6 +69,13 @@ html[dir=rtl] .links .i{transform:scaleX(-1)}
 <div class="prog"></div>
 <header class="nav">
   <a class="logo" href="../index.html"><span class="av"><img src="../img/hazem.webp" alt=""></span><span data-t="name">Hazem Hijazi</span></a>
+  <nav class="mnav" aria-label="Primary">
+    <a href="../index.html#work" aria-current="page" data-t="n_work">Work</a>
+    <a href="../index.html#what" data-t="n_what">What I do</a>
+    <a href="../index.html#story" data-t="n_story">Journey</a>
+    <a href="../certifications.html" data-t="n_cert">Certifications</a>
+    <a href="../index.html#contact" data-t="n_contact">Contact</a>
+  </nav>
   <a class="back" href="../index.html#work"><svg class="i"><use href="#i-back"/></svg><span data-t="back">All work</span></a>
   <div class="ctrls" role="group" aria-label="Theme and language">
     <div class="sw" id="sw">
@@ -79,6 +86,7 @@ html[dir=rtl] .links .i{transform:scaleX(-1)}
     <span class="sep"></span>
     <button class="seg" id="dir" aria-label="Switch language"><span class="on">EN</span><span>ع</span></button>
   </div>
+  <a class="btn sm ncv" href="https://hazemhijazi.github.io/assets/Hazem_Hijazi_CV_2026.pdf"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span data-t="n_cv">Resume</span></a>
 </header>
 
 <main>
@@ -190,7 +198,7 @@ html[dir=rtl] .links .i{transform:scaleX(-1)}
 <footer><span data-t="ft">Hazem Hijazi · Amman, Jordan</span><span>hazem.hijazi3@gmail.com</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="wipe" id="wipe"></div>
 <script>
-window.AR={
+window.AR={n_work:'أعمالي',n_what:'ماذا أعمل',n_story:'مسيرتي',n_cert:'الشهادات',n_contact:'تواصل',n_cv:'السيرة الذاتية',
 name:'حازم حجازي',back:'كل الأعمال',tag:'دراسة حالة · مشروع التخرج في دورة أنظمة التصميم والرموز مع الذكاء الاصطناعي',
 h1:'LUSTER: طبقة رموز واحدة <em>لثلاث علامات</em>',
 sub:'نظام تصميم متعدد العلامات بناه سبعة مصممين، ومتطابق تمامًا بين متغيرات Figma وكود CSS الفعلي. هنا تعلّمت بنية الرموز التي استخدمتها لاحقًا وحدي.',
